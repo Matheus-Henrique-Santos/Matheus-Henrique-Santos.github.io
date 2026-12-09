@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .env
+screenshots/
+lighthouse/
+test-results/
+playwright-report/

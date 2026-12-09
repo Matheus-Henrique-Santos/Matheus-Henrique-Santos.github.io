@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Check e build
+    name: Check, build, links, Lighthouse e e2e
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -27,6 +27,23 @@ jobs:
       - name: Tipos e schema dos projetos (astro check)
         run: npm run check
       - run: npm run build
+      - name: Links internos
+        run: npm run links
+      - name: Lighthouse ≥ 95 nas 4 categorias (desktop)
+        run: npx --yes @lhci/cli@0.17.0 autorun
+      - name: Playwright (mobile claro/escuro e desktop)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Screenshots e relatórios
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: screenshots-e-lighthouse
+          path: |
+            screenshots/
+            lighthouse/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

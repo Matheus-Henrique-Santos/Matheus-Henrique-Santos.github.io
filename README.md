@@ -4,7 +4,7 @@ Site pessoal publicado em **https://matheus-henrique-santos.github.io**: quem so
 
 - [Astro](https://astro.build) estático + Tailwind CSS 4, sem JavaScript no cliente.
 - Os projetos vêm de `src/data/projects.json`, validados por schema (`src/content.config.ts`): campo faltando quebra o build.
-- Deploy pelo GitHub Actions (`.github/workflows/deploy.yml`) a cada push na `main`.
+- Deploy pelo GitHub Actions (`.github/workflows/deploy.yml`) a cada push na `main`, só depois de passar: `astro check`, links internos, Lighthouse ≥ 95 nas quatro categorias e Playwright em celular (claro e escuro) e desktop sem rolagem lateral — screenshots e relatórios ficam como artefato do CI.
 
 ## Rodar localmente
 
@@ -15,6 +15,8 @@ npm ci
 npm run dev      # http://localhost:4321
 npm run check    # tipos + schema dos projetos
 npm run build    # gera dist/
+npm run links    # links internos do dist/
+npm run e2e      # Playwright (sobe o preview sozinho)
 ```
 
 No Windows (PowerShell) os comandos são os mesmos.
