@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Início' },
+  { href: '/projetos', label: 'Projetos' },
+  { href: '/stack', label: 'Stack' },
+];
+const fullTitle = title === 'Matheus Henrique' ? title : `${title} · Matheus Henrique`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-zinc-900">
+      Pular para o conteúdo
+    </a>
+    <header class="border-b border-zinc-200 dark:border-zinc-800">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
+        <a href="/" class="font-semibold tracking-tight">Matheus Henrique</a>
+        <nav aria-label="Principal">
+          <ul class="flex gap-1 text-sm">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={path === item.href ? 'page' : undefined}
+                    class="rounded px-3 py-2 hover:bg-zinc-100 aria-[current=page]:font-semibold aria-[current=page]:text-accent dark:hover:bg-zinc-900 dark:aria-[current=page]:text-accent-dark"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" class="mx-auto max-w-5xl px-4 py-10">
+      <slot />
+    </main>
+    <footer class="border-t border-zinc-200 dark:border-zinc-800">
+      <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <span>Matheus Henrique · desenvolvedor back-end</span>
+        <a class="underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href="https://github.com/Matheus-Henrique-Santos">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

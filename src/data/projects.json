@@ -1,0 +1,152 @@
+[
+  {
+    "id": "torque",
+    "order": 1,
+    "name": "Torque — gestão de oficina",
+    "repo": "mechanical_project",
+    "kind": "produto",
+    "summary": "Sistema para oficinas mecânicas: orçamento aprovado pelo cliente por link, ordem de serviço, baixa de estoque, pagamento e entrega, com agenda de boxes e API com tokens.",
+    "stack": ["PHP 8.4", "Laravel 13", "Livewire", "PostgreSQL", "Playwright"],
+    "status": "funcional",
+    "highlights": [
+      "Integra agenda-api, notifica-api e doc-forge por adaptadores, com driver local padrão",
+      "e2e no CI sobe os quatro sistemas e percorre reserva, lembrete e PDF de ponta a ponta",
+      "Pest, Larastan nível 6 e Pint no CI"
+    ]
+  },
+  {
+    "id": "zenfisio",
+    "order": 2,
+    "name": "ZenFisio — clínica de fisioterapia",
+    "repo": "clinica",
+    "kind": "produto",
+    "summary": "Gestão de clínicas de fisioterapia: agenda com feriados brasileiros e pacotes de sessões, prontuário SOAP com assinatura imutável e assistente de IA que cita a fonte.",
+    "stack": ["TypeScript", "NestJS 11", "React 19", "PostgreSQL", "Playwright"],
+    "status": "funcional",
+    "highlights": [
+      "Multi-clínica: cada usuário só enxerga os dados da própria clínica",
+      "Agenda pode delegar as reservas ao agenda-api, com varredura de reservas órfãs",
+      "Relatórios em Excel e PDF, lembretes por e-mail"
+    ]
+  },
+  {
+    "id": "super-gestao",
+    "order": 3,
+    "name": "Super Gestão — compras e estoque",
+    "repo": "super-management-app",
+    "kind": "produto",
+    "summary": "SaaS multi-tenant de compras e estoque para pequenas empresas: fornecedores, produtos, filiais e pedidos de compra, com saldo calculado por um razão de movimentos imutáveis.",
+    "stack": ["PHP", "Laravel 13", "PostgreSQL"],
+    "status": "funcional",
+    "highlights": [
+      "Isolamento por tenant testado",
+      "Estoque como razão de movimentos (nada de saldo editado à mão)",
+      "Pedido de compra dá entrada no estoque ao ser recebido"
+    ]
+  },
+  {
+    "id": "meus-gastos",
+    "order": 4,
+    "name": "Meus Gastos — finanças pessoais",
+    "repo": "meusGastosMensais",
+    "kind": "produto",
+    "summary": "Finanças pessoais e da família: contas, cartões, lançamentos, importação de extratos, orçamento por categoria, metas e API — para saber para onde vai cada real sem planilha.",
+    "stack": ["PHP", "Laravel 13", "PostgreSQL"],
+    "status": "funcional",
+    "highlights": [
+      "Gráficos SVG gerados no servidor, com tabela equivalente para leitores de tela",
+      "Compartilhamento em família",
+      "Alertas que podem sair pelo notifica-api"
+    ]
+  },
+  {
+    "id": "ecommerce",
+    "order": 5,
+    "name": "Ecommerce Laravel",
+    "repo": "ecommerceLaravel",
+    "kind": "produto",
+    "summary": "Loja virtual com catálogo, carrinho, checkout, pagamento, cupons e API, pensada como projeto de referência de domínio de e-commerce com testes e CI.",
+    "stack": ["PHP", "Laravel 13", "Livewire", "PostgreSQL"],
+    "status": "funcional",
+    "highlights": [
+      "Checkout com token de uso único (sem pedido duplicado em duas abas)",
+      "Webhook de pagamento reenfileirado com backoff",
+      "Pedido pendente expira e devolve o estoque"
+    ]
+  },
+  {
+    "id": "ledger-api",
+    "order": 6,
+    "name": "ledger-api — razão contábil",
+    "repo": "ledger-api",
+    "kind": "fintech",
+    "summary": "Razão contábil de contas digitais: partida dobrada, transferências idempotentes, saldo materializado e outbox para Kafka.",
+    "stack": ["Java 25", "Spring Boot 4.2", "PostgreSQL 17", "Kafka", "Testcontainers"],
+    "status": "funcional",
+    "highlights": [
+      "Toda transação soma zero; 50 transferências concorrentes fecham o saldo",
+      "Idempotency-Key em transferências e lançamentos",
+      "Relay do outbox fora da transação de negócio, com evento venenoso isolado"
+    ]
+  },
+  {
+    "id": "pix-brcode",
+    "order": 7,
+    "name": "pix-brcode — QR Code Pix",
+    "repo": "pix-brcode",
+    "kind": "fintech",
+    "summary": "Biblioteca e API para gerar e ler o BR Code do Pix (EMV do Bacen), estático e dinâmico, com CRC16 e imagem PNG.",
+    "stack": ["Clojure 1.12", "Reitit", "Malli", "ZXing"],
+    "status": "funcional",
+    "highlights": [
+      "Testes de propriedade: gerar e ler devolve os mesmos dados",
+      "Erros por campo em PT-BR e limite de corpo",
+      "Swagger UI em /docs"
+    ]
+  },
+  {
+    "id": "doc-forge",
+    "order": 8,
+    "name": "doc-forge — API de documentos",
+    "repo": "doc-forge",
+    "kind": "serviço",
+    "summary": "HTML ou template versionado para PDF com navegador real, juntar, dividir, carimbar e comprimir PDFs, imagens para PDF, fila e webhooks assinados.",
+    "stack": ["Node 24", "TypeScript", "Fastify 5", "PostgreSQL 17", "Playwright"],
+    "status": "funcional",
+    "highlights": [
+      "Multi-cliente por chave de API com escopos e cota",
+      "Fila no próprio PostgreSQL com lease e trabalho venenoso isolado",
+      "SDKs para TypeScript e Laravel"
+    ]
+  },
+  {
+    "id": "notifica-api",
+    "order": 9,
+    "name": "notifica-api — notificações",
+    "repo": "notifica-api",
+    "kind": "serviço",
+    "summary": "Notificações por e-mail e WhatsApp com fila, deduplicação, preferências e horário de silêncio do destinatário, opt-out em um clique e webhooks de status.",
+    "stack": ["Go 1.26", "River", "pgx", "PostgreSQL 17"],
+    "status": "funcional",
+    "highlights": [
+      "Mensagem e job gravados na mesma transação",
+      "Janela de silêncio no fuso do destinatário",
+      "List-Unsubscribe One-Click (RFC 8058)"
+    ]
+  },
+  {
+    "id": "agenda-api",
+    "order": 10,
+    "name": "agenda-api — agenda e reservas",
+    "repo": "agenda-api",
+    "kind": "serviço",
+    "summary": "Agenda plugável por API: recursos com expediente, feriados nacionais e por UF, disponibilidade, reservas sem sobreposição, lembretes e webhooks.",
+    "stack": ["Node 24", "TypeScript", "Fastify 5", "PostgreSQL 17"],
+    "status": "funcional",
+    "highlights": [
+      "20 reservas simultâneas no mesmo horário: exatamente uma vence",
+      "Páscoa e feriados móveis calculados",
+      "Contrato OpenAPI validado contra as respostas reais"
+    ]
+  }
+]
