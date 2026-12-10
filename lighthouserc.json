@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/projetos/", "/stack/"],
+      "url": ["/", "/projetos/", "/projetos/torque/", "/stack/"],
       "numberOfRuns": 1,
       "settings": { "preset": "desktop" }
     },

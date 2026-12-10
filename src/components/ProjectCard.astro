@@ -3,9 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>['data'];
+  /** Rota do estudo de caso, quando existe. */
+  caseHref?: string;
 }
 
-const { project } = Astro.props;
+const { project, caseHref } = Astro.props;
 const repoUrl = `https://github.com/Matheus-Henrique-Santos/${project.repo}`;
 const kindLabel = { produto: 'Produto', serviço: 'Serviço reutilizável', fintech: 'Fintech' }[project.kind];
 ---
@@ -21,6 +23,13 @@ const kindLabel = { produto: 'Produto', serviço: 'Serviço reutilizável', fint
     {project.stack.map((s) => <li class="rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs dark:bg-zinc-900">{s}</li>)}
   </ul>
   <p class="mt-auto flex flex-wrap gap-4 pt-4 text-sm">
+    {
+      caseHref && (
+        <a class="font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href={caseHref}>
+          Estudo de caso<span class="sr-only"> de {project.name}</span>
+        </a>
+      )
+    }
     <a class="font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href={repoUrl}>
       Código<span class="sr-only"> de {project.name}</span>
     </a>

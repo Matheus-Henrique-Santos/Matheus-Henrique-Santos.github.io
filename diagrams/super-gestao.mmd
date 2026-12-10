@@ -1,0 +1,8 @@
+flowchart LR
+  web["App web (Blade + Livewire)"] --> dominio["Domínio: StockLedger, ReorderPlanner"]
+  api["API REST v1 (Sanctum)"] --> dominio
+  dominio --> pg[("PostgreSQL 16")]
+  web -->|"CSV, convites"| fila["Fila (worker)"]
+  fila --> dominio
+  agendador["Agendador (reposição diária)"] --> fila
+  fila --> mail["Mailpit / SMTP"]

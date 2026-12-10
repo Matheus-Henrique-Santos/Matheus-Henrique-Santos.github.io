@@ -1,0 +1,9 @@
+flowchart LR
+  web["Loja e admin (Livewire)"] --> dominio["Casos de uso: carrinho, pedido"]
+  api["API REST v1 (Sanctum)"] --> dominio
+  gateway["Gateway de pagamento"] -->|"webhook HMAC"| fila["Fila (worker)"]
+  fila --> dominio
+  dominio --> pg[("PostgreSQL 16")]
+  dominio -->|"eventos após commit"| fila
+  fila --> mail["Mailpit / SMTP"]
+  agendador["Agendador (expira pedidos)"] --> dominio

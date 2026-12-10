@@ -1,0 +1,9 @@
+flowchart LR
+  web["Telas Livewire"] --> ledger["Ledger (único escritor)"]
+  api["API REST v1 (Sanctum)"] --> ledger
+  banco["Agregador bancário"] -->|"webhook HMAC"| fila["Fila (worker)"]
+  fila --> imp["Importador OFX/CSV"]
+  imp --> ledger
+  agendador["Agendador (recorrências)"] --> ledger
+  ledger --> pg[("PostgreSQL 16")]
+  ledger -->|"alertas 80/100%"| aviso["E-mail ou notifica-api"]

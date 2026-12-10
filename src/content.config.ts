@@ -1,5 +1,6 @@
-import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { existsSync } from 'node:fs';
+import { defineCollection, reference } from 'astro:content';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Cada projeto do portfólio vem de src/data/projects.json; campo faltando ou
@@ -18,4 +19,32 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// Estudos de caso: um Markdown por projeto em src/content/cases/<id>.md. O corpo
+// é a seção "Arquitetura"; o resto é tipado e obrigatório.
+const cases = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/cases' }),
+  schema: z.object({
+    project: reference('projects'),
+    title: z.string().min(1),
+    summary: z.string().min(60).max(200),
+    problem: z.string().min(80),
+    solution: z.array(z.string().min(20)).min(3).max(6),
+    diagram: z.object({
+      src: z
+        .string()
+        .regex(/^\/diagramas\/[a-z0-9-]+\.svg$/)
+        .refine((src) => existsSync(`public${src}`), 'diagrama não encontrado em public/diagramas (rode scripts/render-diagrams.sh)'),
+      alt: z.string().min(60),
+    }),
+    decisions: z.array(z.string().min(20)).length(5),
+    tests: z.array(z.string().min(20)).min(2).max(4),
+    run: z.object({
+      wsl: z.string().includes('./dev.sh'),
+      windows: z.string().includes('dev.ps1'),
+      url: z.url().startsWith('http://localhost:'),
+      login: z.string().startsWith('Matheus / 123'),
+    }),
+  }),
+});
+
+export const collections = { projects, cases };

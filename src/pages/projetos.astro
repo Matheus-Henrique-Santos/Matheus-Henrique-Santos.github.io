@@ -3,11 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
-const projects = (await getCollection('projects')).map((p) => p.data).sort((a, b) => a.order - b.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const casos = new Set((await getCollection('cases')).map((c) => c.data.project.id));
 const grupos = [
-  { id: 'produtos', titulo: 'Produtos', itens: projects.filter((p) => p.kind === 'produto') },
-  { id: 'fintech', titulo: 'Fintech', itens: projects.filter((p) => p.kind === 'fintech') },
-  { id: 'servicos', titulo: 'Serviços reutilizáveis', itens: projects.filter((p) => p.kind === 'serviço') },
+  { id: 'produtos', titulo: 'Produtos', itens: projects.filter((p) => p.data.kind === 'produto') },
+  { id: 'fintech', titulo: 'Fintech', itens: projects.filter((p) => p.data.kind === 'fintech') },
+  { id: 'servicos', titulo: 'Serviços reutilizáveis', itens: projects.filter((p) => p.data.kind === 'serviço') },
 ];
 ---
 
@@ -22,7 +23,7 @@ const grupos = [
       <section class="mt-10" aria-labelledby={grupo.id}>
         <h2 id={grupo.id} class="text-xl font-semibold">{grupo.titulo}</h2>
         <div class="mt-4 grid gap-4 md:grid-cols-2">
-          {grupo.itens.map((project) => <ProjectCard project={project} />)}
+          {grupo.itens.map((p) => <ProjectCard project={p.data} caseHref={casos.has(p.id) ? `/projetos/${p.id}` : undefined} />)}
         </div>
       </section>
     ))
