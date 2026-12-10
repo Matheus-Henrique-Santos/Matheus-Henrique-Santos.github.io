@@ -14,4 +14,4 @@ flowchart LR
   agenda -->|"webhook HMAC"| torque
   torque -->|"PDF do orçamento"| doc
   torque -->|"lembrete de revisão"| notifica
-  mg -.->|"alertas (em validação)"| notifica
+  mg -->|"alertas de orçamento"| notifica
