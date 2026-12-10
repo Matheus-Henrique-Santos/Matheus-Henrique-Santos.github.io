@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+
+const link = 'font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark';
+// Cada linha diz o que o job "Ecosystem e2e" do produto prova contra o serviço real, construído do código-fonte.
+const provas = [
+  {
+    produto: 'Torque',
+    caso: '/projetos/torque',
+    repo: 'mechanical_project',
+    itens: [
+      'Reserva de box feita na tela aparece confirmada na agenda-api; o mesmo horário, ocupado lá, é recusado aqui.',
+      'Cancelamento feito na agenda-api chega por webhook assinado e some do painel do Torque.',
+      'O PDF do orçamento sai do doc-forge, sem o fallback local ligado.',
+      'O lembrete de revisão é entregue pelo notifica-api e aparece no Mailpit do serviço.',
+    ],
+  },
+  {
+    produto: 'ZenFisio',
+    caso: '/projetos/zenfisio',
+    repo: 'clinica',
+    itens: [
+      'O agendamento feito na clínica fica confirmado na agenda-api, encontrável pela referência externa.',
+      'Horário tomado lá por outro sistema responde 409 aqui, sem gravar nada pela metade.',
+      'Cancelar na clínica libera o horário lá, e uma varredura cancela reservas órfãs sem tocar nas outras.',
+    ],
+  },
+  {
+    produto: 'Meus Gastos',
+    caso: '/projetos/meus-gastos',
+    repo: 'meusGastosMensais',
+    itens: [
+      'O adaptador dos alertas de orçamento e convites é testado com as respostas reais do notifica-api (problem+json, Idempotency-Key).',
+      'Em validação: o e2e cruzado (orçamento estourado → e-mail no Mailpit do notifica, sem envio duplicado) acaba de entrar no CI.',
+    ],
+  },
+];
+const servicos = [
+  { nome: 'agenda-api', caso: '/projetos/agenda-api', papel: 'agenda e reservas sem sobreposição' },
+  { nome: 'notifica-api', caso: '/projetos/notifica-api', papel: 'e-mail e WhatsApp com fila e deduplicação' },
+  { nome: 'doc-forge', caso: '/projetos/doc-forge', papel: 'PDF com navegador real e manipulação de PDFs' },
+];
+---
+
+<Base title="Ecossistema" description="Como os produtos usam os serviços próprios e o que os testes cruzados provam.">
+  <h1 class="text-3xl font-bold tracking-tight">Ecossistema</h1>
+  <p class="mt-4 max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300">
+    O que se repetia entre os produtos virou serviço com API: cada produto fala com ele por um adaptador com driver
+    local padrão, então nada para se o serviço cair. E o adaptador não é testado só contra um fake — no CI de cada
+    produto, um job sobe o serviço a partir do código-fonte, numa rede Docker compartilhada, e percorre o fluxo de verdade.
+  </p>
+
+  <figure class="mt-8">
+    <a href="/diagramas/ecossistema.svg" class="block rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800">
+      <img
+        src="/diagramas/ecossistema.svg"
+        alt="Torque usa a agenda-api para os boxes e recebe de volta o webhook assinado, pede o PDF do orçamento ao doc-forge e envia lembretes pelo notifica-api; o ZenFisio usa a agenda-api; o Meus Gastos envia alertas de orçamento pelo notifica-api (integração em validação, linha tracejada)."
+        class="h-auto w-full"
+        width="1200"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Linha tracejada: integração pronta, e2e cruzado em validação.</figcaption>
+  </figure>
+
+  <h2 class="mt-10 text-xl font-semibold">Serviços</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+    {servicos.map((s) => <li><a class={link} href={s.caso}>{s.nome}</a> — {s.papel}</li>)}
+  </ul>
+
+  <h2 class="mt-10 text-xl font-semibold">O que o e2e cruzado prova</h2>
+  {
+    provas.map((p) => (
+      <section class="mt-6" aria-labelledby={`prova-${p.repo}`}>
+        <h3 id={`prova-${p.repo}`} class="font-medium">
+          <a class={link} href={p.caso}>{p.produto}</a>
+        </h3>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+          {p.itens.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mt-2 text-sm">
+          <a class={link} href={`https://github.com/Matheus-Henrique-Santos/${p.repo}/actions`}>CI do {p.produto}</a>
+        </p>
+      </section>
+    ))
+  }
+</Base>

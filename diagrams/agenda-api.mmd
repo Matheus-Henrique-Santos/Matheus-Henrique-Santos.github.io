@@ -1,0 +1,8 @@
+flowchart LR
+  torque["Torque"] -->|"chave ag_"| api["API Fastify 5"]
+  zen["ZenFisio"] -->|"chave ag_"| api
+  api --> disp["Disponibilidade: expediente, exceções, feriados"]
+  api -->|"reserva sem sobreposição"| pg[("PostgreSQL 17")]
+  pg --> fila["Fila no PostgreSQL"]
+  fila -->|"lembretes e webhooks HMAC"| torque
+  fila --> zen

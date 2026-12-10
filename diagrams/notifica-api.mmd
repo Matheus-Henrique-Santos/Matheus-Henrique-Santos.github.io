@@ -1,0 +1,8 @@
+flowchart LR
+  cliente["Sistema cliente (chave nt_)"] -->|"POST /v1/messages + dedupe_key"| api["API net/http"]
+  api -->|"mesma transação"| pg[("PostgreSQL 17 + fila River")]
+  pg --> worker["Workers"]
+  worker -->|"preferências e silêncio"| canais{"Canal"}
+  canais --> smtp["E-mail (SMTP)"]
+  canais --> wa["WhatsApp Cloud API"]
+  worker -->|"webhook HMAC de status"| cliente

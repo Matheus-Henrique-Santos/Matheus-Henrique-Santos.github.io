@@ -1,0 +1,7 @@
+flowchart LR
+  cliente["Sistema cliente"] -->|"POST /v1/brcode"| api["API Reitit"]
+  cliente -->|"POST /v1/brcode/parse"| api
+  api --> malli["Validação malli"]
+  malli --> lib["Biblioteca pura: TLV EMV + CRC16"]
+  lib -->|"copia e cola"| api
+  api -->|"POST /v1/brcode/qr"| png["PNG do QR Code"]

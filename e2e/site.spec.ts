@@ -4,6 +4,7 @@ const paginas = [
   { rota: '/', titulo: 'Matheus Henrique' },
   { rota: '/projetos', titulo: 'Projetos' },
   { rota: '/stack', titulo: 'Stack' },
+  { rota: '/ecossistema', titulo: 'Ecossistema' },
 ];
 
 for (const { rota, titulo } of paginas) {
@@ -31,7 +32,10 @@ test('endereço inexistente responde 404 com volta ao início', async ({ page })
   await expect(page.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/');
 });
 
-const estudos = ['torque', 'zenfisio', 'super-gestao', 'meus-gastos', 'ecommerce'];
+const estudos = [
+  'torque', 'zenfisio', 'super-gestao', 'meus-gastos', 'ecommerce',
+  'ledger-api', 'pix-brcode', 'doc-forge', 'notifica-api', 'agenda-api',
+];
 
 test('cada projeto com estudo de caso tem o link no card', async ({ page }) => {
   await page.goto('/projetos');
@@ -59,3 +63,14 @@ for (const slug of estudos) {
     await page.screenshot({ path: `screenshots/${info.project.name}-caso-${slug}.png`, fullPage: true });
   });
 }
+
+test('ecossistema mostra o diagrama e liga cada produto e serviço ao seu estudo de caso', async ({ page }) => {
+  await page.goto('/ecossistema');
+  const diagrama = page.locator('figure img');
+  await expect(diagrama).toHaveAttribute('alt', /.{60,}/);
+  await diagrama.scrollIntoViewIfNeeded();
+  await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  for (const slug of ['torque', 'zenfisio', 'meus-gastos', 'agenda-api', 'notifica-api', 'doc-forge']) {
+    await expect(page.locator(`main a[href="/projetos/${slug}"]`).first()).toBeVisible();
+  }
+});

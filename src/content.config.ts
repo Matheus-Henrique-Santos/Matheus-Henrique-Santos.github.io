@@ -42,7 +42,13 @@ const cases = defineCollection({
       wsl: z.string().includes('./dev.sh'),
       windows: z.string().includes('dev.ps1'),
       url: z.url().startsWith('http://localhost:'),
-      login: z.string().startsWith('Matheus / 123'),
+      // App: login de desenvolvimento; serviço: a chave de API dev; API sem estado: diz que não tem.
+      login: z
+        .string()
+        .refine(
+          (v) => v.startsWith('Matheus / 123') || /^[a-z]{2}_dev_matheus_123\b/.test(v) || v.startsWith('sem chave'),
+          'use "Matheus / 123", a chave *_dev_matheus_123 ou "sem chave …"',
+        ),
     }),
   }),
 });

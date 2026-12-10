@@ -1,0 +1,7 @@
+flowchart LR
+  cliente["Sistema cliente (chave lg_)"] -->|"REST + Idempotency-Key"| api["API Spring Boot 4"]
+  api --> app["Aplicação (casos de uso)"]
+  app --> dom["Domínio puro (Money, partida dobrada)"]
+  app -->|"FOR UPDATE em ordem de id"| pg[("PostgreSQL 17")]
+  app -->|"mesma transação"| outbox[("Outbox")]
+  outbox --> relay["Relay"] --> kafka["Kafka (KRaft)"]

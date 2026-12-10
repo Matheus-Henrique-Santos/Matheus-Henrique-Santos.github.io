@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph produtos["Produtos"]
+    torque["Torque (oficina, Laravel)"]
+    zen["ZenFisio (clínica, NestJS)"]
+    mg["Meus Gastos (finanças, Laravel)"]
+  end
+  subgraph servicos["Serviços"]
+    agenda["agenda-api"]
+    doc["doc-forge"]
+    notifica["notifica-api"]
+  end
+  zen -->|"profissionais"| agenda
+  torque -->|"boxes"| agenda
+  agenda -->|"webhook HMAC"| torque
+  torque -->|"PDF do orçamento"| doc
+  torque -->|"lembrete de revisão"| notifica
+  mg -.->|"alertas (em validação)"| notifica
