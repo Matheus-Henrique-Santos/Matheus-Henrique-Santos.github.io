@@ -19,7 +19,7 @@ decisions:
   - O evento existe se, e só se, a transferência foi confirmada — outbox na mesma transação do lançamento.
   - Camadas api → application → domain com o domínio sem Spring nem banco, verificado por ArchUnit no build.
 tests:
-  - JUnit com PostgreSQL 17 real (Testcontainers), incluindo 50 transferências concorrentes sem saldo negativo.
+  - JUnit com PostgreSQL 17 real (Testcontainers), incluindo 50 saques simultâneos numa conta com R$ 10 sem saldo negativo.
   - ArchUnit garante as dependências entre camadas; dev.sh e dev.ps1 passam por ShellCheck, PSScriptAnalyzer e Pester.
   - Smoke do CI sobe a stack com o mesmo ./dev.sh do PC, transfere, repete com a mesma chave (200) e lê o evento no Kafka.
 run:

@@ -1,19 +1,20 @@
 // Idiomas do site: português nas rotas atuais e inglês sob /en. As rotas de cada
 // página nos dois idiomas ficam aqui, para o seletor de idioma e o hreflang
-// sempre apontarem para a página equivalente.
+// sempre apontarem para a página equivalente. Toda URL termina em "/", a forma
+// que o GitHub Pages serve sem redirecionar (canonical, hreflang e menus iguais).
 export type Lang = 'pt' | 'en';
 
 const ROUTES = {
-  home: { pt: '/', en: '/en' },
-  projects: { pt: '/projetos', en: '/en/projects' },
-  ecosystem: { pt: '/ecossistema', en: '/en/ecosystem' },
-  stack: { pt: '/stack', en: '/en/stack' },
+  home: { pt: '/', en: '/en/' },
+  projects: { pt: '/projetos/', en: '/en/projects/' },
+  ecosystem: { pt: '/ecossistema/', en: '/en/ecosystem/' },
+  stack: { pt: '/stack/', en: '/en/stack/' },
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;
 
 export const route = (lang: Lang, key: RouteKey): string => ROUTES[key][lang];
-export const casePath = (lang: Lang, id: string): string => `${ROUTES.projects[lang]}/${id}`;
+export const casePath = (lang: Lang, id: string): string => `${ROUTES.projects[lang]}${id}/`;
 
 const clean = (pathname: string) => pathname.replace(/\/$/, '') || '/';
 
@@ -26,10 +27,10 @@ export const langFromPath = (pathname: string): Lang => {
 export function alternates(pathname: string): Record<Lang, string> | undefined {
   const p = clean(pathname);
   for (const paths of Object.values(ROUTES)) {
-    if (paths.pt === p || paths.en === p) return { pt: paths.pt, en: paths.en };
+    if (clean(paths.pt) === p || clean(paths.en) === p) return { pt: paths.pt, en: paths.en };
   }
   for (const lang of ['pt', 'en'] as const) {
-    const prefix = `${ROUTES.projects[lang]}/`;
+    const prefix = ROUTES.projects[lang];
     if (p.startsWith(prefix)) {
       const id = p.slice(prefix.length);
       if (/^[a-z0-9-]+$/.test(id)) return { pt: casePath('pt', id), en: casePath('en', id) };
@@ -63,7 +64,7 @@ export const ui = {
       problem: 'Problema',
       solution: 'Solução',
       architecture: 'Arquitetura',
-      diagramHint: 'Toque no diagrama para abrir em tamanho real.',
+      diagramHint: 'Abra o diagrama em tamanho real clicando nele.',
       decisions: 'Decisões em 5 linhas',
       tests: 'Testes e CI',
       run: 'Como rodar',
@@ -98,7 +99,7 @@ export const ui = {
       problem: 'Problem',
       solution: 'Solution',
       architecture: 'Architecture',
-      diagramHint: 'Tap the diagram to open it at full size (labels in Portuguese).',
+      diagramHint: 'Open the diagram at full size by clicking it (labels in Portuguese).',
       decisions: 'Decisions in 5 lines',
       tests: 'Tests and CI',
       run: 'How to run',

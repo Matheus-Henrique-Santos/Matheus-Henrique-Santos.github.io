@@ -129,7 +129,7 @@
     "stack": ["Java 25", "Spring Boot 4.2", "PostgreSQL 17", "Kafka", "Testcontainers"],
     "status": "funcional",
     "highlights": [
-      "Toda transação soma zero; 50 transferências concorrentes fecham o saldo",
+      "Toda transação soma zero; 50 saques simultâneos numa conta com R$ 10 nunca deixam o saldo negativo",
       "Idempotency-Key em transferências e lançamentos",
       "Relay do outbox fora da transação de negócio, com evento venenoso isolado"
     ],
@@ -137,7 +137,7 @@
       "name": "ledger-api — double-entry ledger",
       "summary": "Ledger for digital accounts: double-entry bookkeeping, idempotent transfers, materialized balances and a transactional outbox to Kafka.",
       "highlights": [
-        "Every transaction sums to zero; 50 concurrent transfers leave the balance consistent",
+        "Every transaction sums to zero; 50 simultaneous withdrawals from an account holding R$ 10 never drive the balance negative",
         "Idempotency-Key on transfers and entries",
         "Outbox relay runs outside the business transaction, with poison events isolated"
       ]

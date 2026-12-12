@@ -14,6 +14,11 @@ const t = ui[lang];
 const other = lang === 'pt' ? 'en' : 'pt';
 const alt = alternates(path);
 const nav = (['home', 'projects', 'ecosystem', 'stack'] as const).map((key) => ({ href: route(lang, key), label: t.nav[key] }));
+// Item do menu ativo também nas páginas filhas (estudo de caso marca "Projetos").
+const current = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return path === h || (h !== '/' && h !== '/en' && path.startsWith(`${h}/`));
+};
 const fullTitle = title === 'Matheus Henrique' ? title : `${title} · Matheus Henrique`;
 const absolute = (p: string) => new URL(p, Astro.site).href;
 ---
@@ -25,14 +30,16 @@ const absolute = (p: string) => new URL(p, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(Astro.url.pathname)} />
     {
-      alt && (
+      alt ? (
         <>
+          <link rel="canonical" href={absolute(alt[lang])} />
           <link rel="alternate" hreflang="pt-BR" href={absolute(alt.pt)} />
           <link rel="alternate" hreflang="en" href={absolute(alt.en)} />
           <link rel="alternate" hreflang="x-default" href={absolute(alt.pt)} />
         </>
+      ) : (
+        <meta name="robots" content="noindex" />
       )
     }
     <meta property="og:title" content={fullTitle} />
@@ -65,7 +72,7 @@ const absolute = (p: string) => new URL(p, Astro.site).href;
                 <li>
                   <a
                     href={item.href}
-                    aria-current={path === item.href ? 'page' : undefined}
+                    aria-current={current(item.href) ? 'page' : undefined}
                     class="rounded px-3 py-2 hover:bg-zinc-100 aria-[current=page]:font-semibold aria-[current=page]:text-accent dark:hover:bg-zinc-900 dark:aria-[current=page]:text-accent-dark"
                   >
                     {item.label}

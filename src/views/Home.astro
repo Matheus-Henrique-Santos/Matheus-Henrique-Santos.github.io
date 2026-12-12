@@ -2,23 +2,25 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { route, type Lang } from '../i18n';
+import { casePath, route, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const projects = (await getCollection('projects')).map((p) => p.data).sort((a, b) => a.order - b.order);
-const fintech = projects.filter((p) => p.kind === 'fintech');
-const destaque = projects.filter((p) => p.repo === 'mechanical_project');
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const casos = new Set((await getCollection(lang === 'pt' ? 'cases' : 'casesEn')).map((c) => c.data.project.id));
+const card = (p: (typeof projects)[number]) => ({ project: p.data, lang, caseHref: casos.has(p.id) ? casePath(lang, p.id) : undefined });
+const fintech = projects.filter((p) => p.data.kind === 'fintech');
+const destaque = projects.filter((p) => p.data.repo === 'mechanical_project');
 const t = {
   pt: {
     description: 'Desenvolvedor back-end: Laravel/PHP desde 2019 e uma linha de projetos fintech em Java, Clojure e Go.',
     intro:
       'Desenvolvedor back-end. Trabalho com Laravel e PHP desde 2019 e construo uma linha de projetos de domínio financeiro — razão contábil com partida dobrada, Pix, notificações e agenda — em Java, Clojure, Go e TypeScript.',
     quality:
-      'Todo projeto aqui tem testes de integração com banco real, CI verde, revisão de front-end e back-end antes de ser dado como pronto, e sobe na máquina com um comando.',
+      'Todo projeto aqui tem CI no GitHub Actions — com testes de integração em banco real quando há persistência —, passa por revisão de front-end e back-end antes de ser dado como pronto e sobe na máquina com um comando.',
     seeProjects: 'Ver projetos',
     fintech: 'Linha fintech',
     ecosystem: 'Ecossistema de serviços',
@@ -31,7 +33,7 @@ const t = {
     intro:
       'Back-end developer. I have worked with Laravel and PHP since 2019 and I build a line of financial-domain projects — a double-entry ledger, Pix (Brazil’s instant payments), notifications and scheduling — in Java, Clojure, Go and TypeScript.',
     quality:
-      'Every project here has integration tests against a real database, a green CI, a front-end and a back-end review before it is called done, and starts on your machine with one command.',
+      'Every project here has CI on GitHub Actions — with integration tests against a real database wherever there is persistence —, goes through a front-end and a back-end review before it is called done, and starts on your machine with one command.',
     seeProjects: 'See projects',
     fintech: 'Fintech line',
     ecosystem: 'Service ecosystem',
@@ -56,7 +58,7 @@ const t = {
   <section class="mt-14" aria-labelledby="fintech">
     <h2 id="fintech" class="text-xl font-semibold">{t.fintech}</h2>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
-      {fintech.map((project) => <ProjectCard project={project} lang={lang} />)}
+      {fintech.map((p) => <ProjectCard {...card(p)} />)}
     </div>
   </section>
 
@@ -64,7 +66,7 @@ const t = {
     <h2 id="ecossistema" class="text-xl font-semibold">{t.ecosystem}</h2>
     <p class="mt-2 max-w-3xl text-zinc-700 dark:text-zinc-300">{t.ecosystemText}</p>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
-      {destaque.map((project) => <ProjectCard project={project} lang={lang} />)}
+      {destaque.map((p) => <ProjectCard {...card(p)} />)}
     </div>
     <p class="mt-6"><a href={route(lang, 'projects')} class="font-medium underline underline-offset-4">{t.all(projects.length)}</a></p>
   </section>

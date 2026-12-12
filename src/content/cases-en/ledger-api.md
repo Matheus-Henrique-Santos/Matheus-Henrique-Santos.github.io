@@ -19,7 +19,7 @@ decisions:
   - "The event exists if, and only if, the transfer was committed — the outbox is written in the same transaction as the entry."
   - "api → application → domain layers, with a domain free of Spring and the database, enforced by ArchUnit in the build."
 tests:
-  - "JUnit against a real PostgreSQL 17 (Testcontainers), including 50 concurrent transfers with no negative balance."
+  - "JUnit against a real PostgreSQL 17 (Testcontainers), including 50 simultaneous withdrawals from an account holding R$ 10 with no negative balance."
   - "ArchUnit enforces the dependencies between layers; dev.sh and dev.ps1 go through ShellCheck, PSScriptAnalyzer and Pester."
   - "The CI smoke test brings up the stack with the same ./dev.sh used locally, makes a transfer, repeats it with the same key (200) and reads the event from Kafka."
 run:

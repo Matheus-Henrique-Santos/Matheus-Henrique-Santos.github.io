@@ -41,7 +41,7 @@ test('cada projeto com estudo de caso tem o link no card', async ({ page }) => {
   await page.goto('/projetos');
   const links = page.getByRole('link', { name: /^Estudo de caso de / });
   await expect(links).toHaveCount(estudos.length);
-  for (const slug of estudos) await expect(page.locator(`a[href="/projetos/${slug}"]`)).toHaveCount(1);
+  for (const slug of estudos) await expect(page.locator(`a[href="/projetos/${slug}/"]`)).toHaveCount(1);
 });
 
 for (const slug of estudos) {
@@ -71,16 +71,16 @@ test('ecossistema mostra o diagrama e liga cada produto e serviço ao seu estudo
   await diagrama.scrollIntoViewIfNeeded();
   await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   for (const slug of ['torque', 'zenfisio', 'meus-gastos', 'agenda-api', 'notifica-api', 'doc-forge']) {
-    await expect(page.locator(`main a[href="/projetos/${slug}"]`).first()).toBeVisible();
+    await expect(page.locator(`main a[href="/projetos/${slug}/"]`).first()).toBeVisible();
   }
 });
 
 // Versão em inglês (/en): mesmas páginas, mesmos estudos de caso.
 const paginasEn = [
-  { rota: '/en', titulo: 'Matheus Henrique', pt: '/' },
-  { rota: '/en/projects', titulo: 'Projects', pt: '/projetos' },
-  { rota: '/en/stack', titulo: 'Stack', pt: '/stack' },
-  { rota: '/en/ecosystem', titulo: 'Ecosystem', pt: '/ecossistema' },
+  { rota: '/en/', titulo: 'Matheus Henrique', pt: '/' },
+  { rota: '/en/projects/', titulo: 'Projects', pt: '/projetos/' },
+  { rota: '/en/stack/', titulo: 'Stack', pt: '/stack/' },
+  { rota: '/en/ecosystem/', titulo: 'Ecosystem', pt: '/ecossistema/' },
 ];
 
 for (const { rota, titulo } of paginasEn) {
@@ -92,7 +92,7 @@ for (const { rota, titulo } of paginasEn) {
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(sobra).toBeLessThanOrEqual(0);
-    await page.screenshot({ path: `screenshots/${info.project.name}-en${rota === '/en' ? '-home' : rota.replace('/en/', '-')}.png`, fullPage: true });
+    await page.screenshot({ path: `screenshots/${info.project.name}-en${rota === '/en/' ? '-home' : rota.replace('/en/', '-').replace(/\/$/, '')}.png`, fullPage: true });
   });
 }
 
@@ -101,7 +101,7 @@ test('/en/projects lista os 10 projetos em inglês com estudo de caso, código e
   await expect(page.getByRole('article')).toHaveCount(10);
   await expect(page.getByRole('link', { name: /^Code for / })).toHaveCount(10);
   await expect(page.getByRole('link', { name: /^Case study for / })).toHaveCount(estudos.length);
-  for (const slug of estudos) await expect(page.locator(`a[href="/en/projects/${slug}"]`)).toHaveCount(1);
+  for (const slug of estudos) await expect(page.locator(`a[href="/en/projects/${slug}/"]`)).toHaveCount(1);
 });
 
 for (const slug of estudos) {
@@ -124,29 +124,48 @@ for (const slug of estudos) {
 
 const pares = [
   ...paginasEn.map(({ rota, pt }) => ({ pt, en: rota })),
-  ...estudos.map((slug) => ({ pt: `/projetos/${slug}`, en: `/en/projects/${slug}` })),
+  ...estudos.map((slug) => ({ pt: `/projetos/${slug}/`, en: `/en/projects/${slug}/` })),
 ];
 
 test('troca de idioma leva à página equivalente, ida e volta', async ({ page }) => {
   for (const { pt, en } of [pares[1], pares[3], pares[4]]) {
     await page.goto(pt);
     await page.locator('[data-lang-switch]').click();
-    await expect(page).toHaveURL(new RegExp(`${en}/?$`));
+    await expect(page).toHaveURL(new RegExp(`${en}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.locator('[data-lang-switch]').click();
-    await expect(page).toHaveURL(new RegExp(`${pt === '/' ? '' : pt}/?$`));
+    await expect(page).toHaveURL(new RegExp(`:4321${pt}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   }
 });
 
-test('hreflang é recíproco em todas as páginas com par', async ({ request }) => {
+// URLs sempre com barra final: é a forma que o GitHub Pages serve sem 301, então
+// canonical, hreflang e menus precisam usá-la (senão o buscador ignora o hreflang).
+test('canonical e hreflang são recíprocos e usam a URL final com barra', async ({ request }) => {
   const site = 'https://matheus-henrique-santos.github.io';
   for (const { pt, en } of pares) {
     for (const rota of [pt, en]) {
       const html = await (await request.get(rota)).text();
-      expect(html, rota).toContain(`hreflang="pt-BR" href="${site}${pt === '/' ? '/' : pt}"`);
+      expect(html, rota).toContain(`rel="canonical" href="${site}${rota}"`);
+      expect(html, rota).toContain(`hreflang="pt-BR" href="${site}${pt}"`);
       expect(html, rota).toContain(`hreflang="en" href="${site}${en}"`);
-      expect(html, rota).toContain(`hreflang="x-default" href="${site}${pt === '/' ? '/' : pt}"`);
+      expect(html, rota).toContain(`hreflang="x-default" href="${site}${pt}"`);
+      for (const [, href] of html.matchAll(/<a href="(\/[^"#]*)"/g)) {
+        if (!href.startsWith('/diagramas/')) expect(href, `${rota} → ${href}`).toMatch(/\/$/);
+      }
     }
   }
+});
+
+test('404 não é indexada nem tem canonical', async ({ request }) => {
+  const html = await (await request.get('/nao-existe')).text();
+  expect(html).toContain('<meta name="robots" content="noindex">');
+  expect(html).not.toContain('rel="canonical"');
+});
+
+test('estudo de caso marca "Projetos" como seção atual no menu', async ({ page }) => {
+  await page.goto('/projetos/torque/');
+  await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Projetos' })).toHaveAttribute('aria-current', 'page');
+  await page.goto('/en/projects/torque/');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
 });

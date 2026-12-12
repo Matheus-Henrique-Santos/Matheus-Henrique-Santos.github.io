@@ -10,7 +10,9 @@
         "/ecossistema/",
         "/stack/",
         "/en/",
-        "/en/projects/torque/"
+        "/en/projects/torque/",
+        "/en/projects/",
+        "/en/ecosystem/"
       ],
       "numberOfRuns": 1,
       "settings": {
