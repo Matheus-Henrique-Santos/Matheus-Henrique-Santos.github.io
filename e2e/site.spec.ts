@@ -162,10 +162,12 @@ test('canonical e hreflang são recíprocos e usam a URL final com barra', async
   }
 });
 
-test('404 não é indexada nem tem canonical', async ({ request }) => {
+test('404 não é indexada, não tem canonical nem og:url e tem título nos dois idiomas', async ({ request }) => {
   const html = await (await request.get('/nao-existe')).text();
   expect(html).toContain('<meta name="robots" content="noindex">');
   expect(html).not.toContain('rel="canonical"');
+  expect(html).not.toContain('property="og:url"');
+  expect(html).toContain('<title>Página não encontrada · Page not found · Matheus Henrique</title>');
 });
 
 // Diagramas com rótulos no idioma da página: EN em /diagramas/en/, um para cada PT.
@@ -184,6 +186,48 @@ test('diagramas em inglês têm rótulos em inglês', async ({ request }) => {
   expect(svg).toContain('>Scheduler</tspan>');
   expect(svg).not.toContain('>Agendador</tspan>');
   expect(await (await request.get('/diagramas/torque.svg')).text()).toContain('>Agendador</tspan>');
+});
+
+// Compartilhamento (LinkedIn, WhatsApp, X): og:url = canonical, imagem absoluta 1200×630.
+test('cada página indexável tem og:url, og:image e twitter:card', async ({ request }) => {
+  const site = 'https://matheus-henrique-santos.github.io';
+  for (const { pt, en } of [pares[0], pares[1], pares[4]]) {
+    for (const [rota, locale] of [[pt, 'pt_BR'], [en, 'en_US']]) {
+      const html = await (await request.get(rota)).text();
+      expect(html, rota).toContain(`<meta property="og:url" content="${site}${rota}">`);
+      expect(html, rota).toContain(`<meta property="og:image" content="${site}/og.png">`);
+      expect(html, rota).toContain('<meta property="og:image:width" content="1200">');
+      expect(html, rota).toContain('<meta property="og:type" content="website">');
+      expect(html, rota).toContain(`<meta property="og:locale" content="${locale}">`);
+      expect(html, rota).toMatch(/<meta property="og:image:alt" content="[^"]{40,}">/);
+      expect(html, rota).toContain('<meta name="twitter:card" content="summary_large_image">');
+    }
+  }
+  const og = await request.get('/og.png');
+  expect(og.status()).toBe(200);
+  expect(og.headers()['content-type']).toContain('image/png');
+  const png = await og.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
+test('robots.txt aponta o sitemap, e o sitemap tem todas as páginas PT/EN com hreflang e sem a 404', async ({ request }) => {
+  const site = 'https://matheus-henrique-santos.github.io';
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain(`Sitemap: ${site}/sitemap-index.xml`);
+  const indice = await (await request.get('/sitemap-index.xml')).text();
+  expect(indice).toContain(`<loc>${site}/sitemap-0.xml</loc>`);
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  const urls = [...xml.matchAll(/<url>(.*?)<\/url>/g)].map((m) => m[1]);
+  const locs = urls.map((u) => u.match(/<loc>(.*?)<\/loc>/)![1].replace(site, ''));
+  expect([...locs].sort()).toEqual(pares.flatMap(({ pt, en }) => [pt, en]).sort());
+  expect(xml).not.toContain('404');
+  for (const { pt, en } of pares) {
+    for (const rota of [pt, en]) {
+      const u = urls[locs.indexOf(rota)];
+      expect(u, rota).toContain(`hreflang="pt-BR" href="${site}${pt}"`);
+      expect(u, rota).toContain(`hreflang="en" href="${site}${en}"`);
+    }
+  }
 });
 
 test('estudo de caso marca "Projetos" como seção atual no menu', async ({ page }) => {

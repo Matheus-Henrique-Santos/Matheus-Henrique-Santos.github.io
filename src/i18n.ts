@@ -45,6 +45,7 @@ export const ui = {
   pt: {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
+    ogImageAlt: 'Matheus Henrique, desenvolvedor back-end: Laravel/PHP e projetos fintech em Java, Clojure e Go.',
     skip: 'Pular para o conteúdo',
     navLabel: 'Principal',
     nav: { home: 'Início', projects: 'Projetos', ecosystem: 'Ecossistema', stack: 'Stack' },
@@ -80,6 +81,7 @@ export const ui = {
   en: {
     htmlLang: 'en',
     ogLocale: 'en_US',
+    ogImageAlt: 'Matheus Henrique, back-end developer: Laravel/PHP and fintech projects in Java, Clojure and Go.',
     skip: 'Skip to content',
     navLabel: 'Main',
     nav: { home: 'Home', projects: 'Projects', ecosystem: 'Ecosystem', stack: 'Stack' },

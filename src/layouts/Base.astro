@@ -42,9 +42,18 @@ const absolute = (p: string) => new URL(p, Astro.site).href;
         <meta name="robots" content="noindex" />
       )
     }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Matheus Henrique" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    {alt && <meta property="og:url" content={absolute(alt[lang])} />}
     <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={ui[other].ogLocale} />
+    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0f766e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
