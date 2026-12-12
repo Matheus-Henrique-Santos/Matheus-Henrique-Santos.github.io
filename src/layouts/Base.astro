@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { alternates, langFromPath, route, ui } from '../i18n';
 
 interface Props {
   title: string;
@@ -8,37 +9,57 @@ interface Props {
 
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-  { href: '/', label: 'Início' },
-  { href: '/projetos', label: 'Projetos' },
-  { href: '/ecossistema', label: 'Ecossistema' },
-  { href: '/stack', label: 'Stack' },
-];
+const lang = langFromPath(path);
+const t = ui[lang];
+const other = lang === 'pt' ? 'en' : 'pt';
+const alt = alternates(path);
+const nav = (['home', 'projects', 'ecosystem', 'stack'] as const).map((key) => ({ href: route(lang, key), label: t.nav[key] }));
 const fullTitle = title === 'Matheus Henrique' ? title : `${title} · Matheus Henrique`;
+const absolute = (p: string) => new URL(p, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={absolute(Astro.url.pathname)} />
+    {
+      alt && (
+        <>
+          <link rel="alternate" hreflang="pt-BR" href={absolute(alt.pt)} />
+          <link rel="alternate" hreflang="en" href={absolute(alt.en)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(alt.pt)} />
+        </>
+      )
+    }
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta name="theme-color" content="#0f766e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-zinc-900">
-      Pular para o conteúdo
+      {t.skip}
     </a>
     <header class="border-b border-zinc-200 dark:border-zinc-800">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <a href="/" class="font-semibold tracking-tight">Matheus Henrique</a>
-        <nav aria-label="Principal">
-          <ul class="flex gap-1 text-sm">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-4">
+        <a href={route(lang, 'home')} class="mr-auto font-semibold tracking-tight">Matheus Henrique</a>
+        <a
+          href={alt ? alt[other] : route(other, 'home')}
+          hreflang={ui[other].htmlLang}
+          lang={ui[other].htmlLang}
+          title={t.switchTitle}
+          data-lang-switch
+          class="rounded border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-100 sm:order-last dark:border-zinc-700 dark:hover:bg-zinc-900"
+        >
+          {t.switchLabel}
+        </a>
+        <nav aria-label={t.navLabel} class="-ml-3 w-full sm:ml-0 sm:w-auto">
+          <ul class="flex flex-wrap gap-1 text-sm">
             {
               nav.map((item) => (
                 <li>
@@ -61,7 +82,7 @@ const fullTitle = title === 'Matheus Henrique' ? title : `${title} · Matheus He
     </main>
     <footer class="border-t border-zinc-200 dark:border-zinc-800">
       <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-zinc-600 dark:text-zinc-400">
-        <span>Matheus Henrique · desenvolvedor back-end</span>
+        <span>{t.footerRole}</span>
         <a class="underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href="https://github.com/Matheus-Henrique-Santos">GitHub</a>
       </div>
     </footer>

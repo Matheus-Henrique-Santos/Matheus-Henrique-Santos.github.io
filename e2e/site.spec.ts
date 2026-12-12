@@ -74,3 +74,79 @@ test('ecossistema mostra o diagrama e liga cada produto e serviço ao seu estudo
     await expect(page.locator(`main a[href="/projetos/${slug}"]`).first()).toBeVisible();
   }
 });
+
+// Versão em inglês (/en): mesmas páginas, mesmos estudos de caso.
+const paginasEn = [
+  { rota: '/en', titulo: 'Matheus Henrique', pt: '/' },
+  { rota: '/en/projects', titulo: 'Projects', pt: '/projetos' },
+  { rota: '/en/stack', titulo: 'Stack', pt: '/stack' },
+  { rota: '/en/ecosystem', titulo: 'Ecosystem', pt: '/ecossistema' },
+];
+
+for (const { rota, titulo } of paginasEn) {
+  test(`${rota} abre em inglês, tem título e cabe na tela sem rolagem lateral`, async ({ page }, info) => {
+    const resposta = await page.goto(rota);
+    expect(resposta?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo);
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(sobra).toBeLessThanOrEqual(0);
+    await page.screenshot({ path: `screenshots/${info.project.name}-en${rota === '/en' ? '-home' : rota.replace('/en/', '-')}.png`, fullPage: true });
+  });
+}
+
+test('/en/projects lista os 10 projetos em inglês com estudo de caso, código e CI', async ({ page }) => {
+  await page.goto('/en/projects');
+  await expect(page.getByRole('article')).toHaveCount(10);
+  await expect(page.getByRole('link', { name: /^Code for / })).toHaveCount(10);
+  await expect(page.getByRole('link', { name: /^Case study for / })).toHaveCount(estudos.length);
+  for (const slug of estudos) await expect(page.locator(`a[href="/en/projects/${slug}"]`)).toHaveCount(1);
+});
+
+for (const slug of estudos) {
+  test(`case study ${slug} em inglês abre com todas as seções e sem rolagem lateral`, async ({ page }, info) => {
+    const resposta = await page.goto(`/en/projects/${slug}`);
+    expect(resposta?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    for (const secao of ['Problem', 'Solution', 'Architecture', 'Decisions in 5 lines', 'Tests and CI', 'How to run']) {
+      await expect(page.getByRole('heading', { level: 2, name: secao })).toBeVisible();
+    }
+    await expect(page.locator('#decisoes + ol > li')).toHaveCount(5);
+    await expect(page.locator('figure img')).toHaveAttribute('alt', /.{60,}/);
+    await expect(page.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\/Matheus-Henrique-Santos\//);
+    await expect(page.locator('pre code').first()).toContainText('./dev.sh');
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(sobra).toBeLessThanOrEqual(0);
+    await page.screenshot({ path: `screenshots/${info.project.name}-en-case-${slug}.png`, fullPage: true });
+  });
+}
+
+const pares = [
+  ...paginasEn.map(({ rota, pt }) => ({ pt, en: rota })),
+  ...estudos.map((slug) => ({ pt: `/projetos/${slug}`, en: `/en/projects/${slug}` })),
+];
+
+test('troca de idioma leva à página equivalente, ida e volta', async ({ page }) => {
+  for (const { pt, en } of [pares[1], pares[3], pares[4]]) {
+    await page.goto(pt);
+    await page.locator('[data-lang-switch]').click();
+    await expect(page).toHaveURL(new RegExp(`${en}/?$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.locator('[data-lang-switch]').click();
+    await expect(page).toHaveURL(new RegExp(`${pt === '/' ? '' : pt}/?$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  }
+});
+
+test('hreflang é recíproco em todas as páginas com par', async ({ request }) => {
+  const site = 'https://matheus-henrique-santos.github.io';
+  for (const { pt, en } of pares) {
+    for (const rota of [pt, en]) {
+      const html = await (await request.get(rota)).text();
+      expect(html, rota).toContain(`hreflang="pt-BR" href="${site}${pt === '/' ? '/' : pt}"`);
+      expect(html, rota).toContain(`hreflang="en" href="${site}${en}"`);
+      expect(html, rota).toContain(`hreflang="x-default" href="${site}${pt === '/' ? '/' : pt}"`);
+    }
+  }
+});

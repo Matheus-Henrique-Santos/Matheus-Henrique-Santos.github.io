@@ -1,31 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const casos = new Set((await getCollection('cases')).map((c) => c.data.project.id));
-const grupos = [
-  { id: 'produtos', titulo: 'Produtos', itens: projects.filter((p) => p.data.kind === 'produto') },
-  { id: 'fintech', titulo: 'Fintech', itens: projects.filter((p) => p.data.kind === 'fintech') },
-  { id: 'servicos', titulo: 'Serviços reutilizáveis', itens: projects.filter((p) => p.data.kind === 'serviço') },
-];
+import View from '../views/Projects.astro';
 ---
 
-<Base title="Projetos" description="Produtos, projetos fintech e serviços reutilizáveis, com código, CI e como rodar.">
-  <h1 class="text-3xl font-bold tracking-tight">Projetos</h1>
-  <p class="mt-3 max-w-3xl text-zinc-700 dark:text-zinc-300">
-    {projects.length} projetos com código aberto. Cada um tem README em português com "Rodar localmente" (Windows e WSL) e o
-    link do CI.
-  </p>
-  {
-    grupos.map((grupo) => (
-      <section class="mt-10" aria-labelledby={grupo.id}>
-        <h2 id={grupo.id} class="text-xl font-semibold">{grupo.titulo}</h2>
-        <div class="mt-4 grid gap-4 md:grid-cols-2">
-          {grupo.itens.map((p) => <ProjectCard project={p.data} caseHref={casos.has(p.id) ? `/projetos/${p.id}` : undefined} />)}
-        </div>
-      </section>
-    ))
-  }
-</Base>
+<View lang="pt" />

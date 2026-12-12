@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = {
+  pt: {
+    description: 'Tecnologias e princípios usados nos projetos.',
+    principlesTitle: 'Princípios',
+    linhas: [
+      { area: 'Linguagens', itens: 'PHP, TypeScript, Java, Kotlin, Go, Clojure, SQL' },
+      { area: 'Frameworks', itens: 'Laravel 13 (Livewire, Pest), Spring Boot 4, NestJS, Fastify, Reitit' },
+      { area: 'Dados e mensageria', itens: 'PostgreSQL 17, Kafka (KRaft), filas no PostgreSQL (SKIP LOCKED), River' },
+      { area: 'Qualidade', itens: 'Testcontainers, Playwright e2e com screenshots, testes de propriedade, Larastan, OpenAPI validada no CI' },
+      { area: 'Entrega', itens: 'Docker Compose, GitHub Actions, scripts de 1 comando para Windows (PowerShell) e WSL' },
+    ],
+    principios: [
+      'Dinheiro em centavos inteiros ou BigDecimal, nunca em ponto flutuante.',
+      'Idempotency-Key em toda operação que pode ser repetida pela rede.',
+      'Concorrência resolvida no banco (travas e constraints), provada por teste com várias threads.',
+      'Webhooks assinados com HMAC e proteção contra SSRF.',
+      'Integração entre sistemas por adaptador, com driver local padrão: nada para se um serviço cair.',
+    ],
+  },
+  en: {
+    description: 'Technologies and principles used across the projects.',
+    principlesTitle: 'Principles',
+    linhas: [
+      { area: 'Languages', itens: 'PHP, TypeScript, Java, Kotlin, Go, Clojure, SQL' },
+      { area: 'Frameworks', itens: 'Laravel 13 (Livewire, Pest), Spring Boot 4, NestJS, Fastify, Reitit' },
+      { area: 'Data and messaging', itens: 'PostgreSQL 17, Kafka (KRaft), PostgreSQL-backed queues (SKIP LOCKED), River' },
+      { area: 'Quality', itens: 'Testcontainers, Playwright e2e with screenshots, property-based tests, Larastan, OpenAPI validated in CI' },
+      { area: 'Delivery', itens: 'Docker Compose, GitHub Actions, one-command scripts for Windows (PowerShell) and WSL' },
+    ],
+    principios: [
+      'Money as integer cents or BigDecimal, never floating point.',
+      'An Idempotency-Key on every operation the network may repeat.',
+      'Concurrency solved in the database (locks and constraints), proven by multi-threaded tests.',
+      'Webhooks signed with HMAC and protected against SSRF.',
+      'Systems integrate through adapters with a local default driver: nothing stops if a service goes down.',
+    ],
+  },
+}[lang];
+---
+
+<Base title="Stack" description={t.description}>
+  <h1 class="text-3xl font-bold tracking-tight">Stack</h1>
+  <dl class="mt-6 divide-y divide-zinc-200 dark:divide-zinc-800">
+    {
+      t.linhas.map((l) => (
+        <div class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr]">
+          <dt class="font-medium">{l.area}</dt>
+          <dd class="text-zinc-700 dark:text-zinc-300">{l.itens}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <h2 class="mt-10 text-xl font-semibold">{t.principlesTitle}</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+    {t.principios.map((p) => <li>{p}</li>)}
+  </ul>
+</Base>

@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { casePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const link = 'font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark';
+// Cada linha diz o que o job "Ecosystem e2e" do produto prova contra o serviço real, construído do código-fonte.
+const t = {
+  pt: {
+    title: 'Ecossistema',
+    description: 'Como os produtos usam os serviços próprios e o que os testes cruzados provam.',
+    intro:
+      'O que se repetia entre os produtos virou serviço com API: cada produto fala com ele por um adaptador com driver local padrão, então nada para se o serviço cair. E o adaptador não é testado só contra um fake — no CI de cada produto, um job sobe o serviço a partir do código-fonte, numa rede Docker compartilhada, e percorre o fluxo de verdade.',
+    alt: 'Torque usa a agenda-api para os boxes e recebe de volta o webhook assinado, pede o PDF do orçamento ao doc-forge e envia lembretes pelo notifica-api; o ZenFisio usa a agenda-api; o Meus Gastos envia alertas de orçamento pelo notifica-api.',
+    caption: 'Cada seta tem um job "Ecosystem e2e" no CI do produto.',
+    services: 'Serviços',
+    proves: 'O que o e2e cruzado prova',
+    ci: (p: string) => `CI do ${p}`,
+    papeis: {
+      'agenda-api': 'agenda e reservas sem sobreposição',
+      'notifica-api': 'e-mail e WhatsApp com fila e deduplicação',
+      'doc-forge': 'PDF com navegador real e manipulação de PDFs',
+    },
+    provas: {
+      torque: [
+        'Reserva de box feita na tela aparece confirmada na agenda-api; o mesmo horário, ocupado lá, é recusado aqui.',
+        'Cancelamento feito na agenda-api chega por webhook assinado e some do painel do Torque.',
+        'O PDF do orçamento sai do doc-forge, sem o fallback local ligado.',
+        'O lembrete de revisão é entregue pelo notifica-api e aparece no Mailpit do serviço.',
+      ],
+      zenfisio: [
+        'O agendamento feito na clínica fica confirmado na agenda-api, encontrável pela referência externa.',
+        'Horário tomado lá por outro sistema responde 409 aqui, sem gravar nada pela metade.',
+        'Cancelar na clínica libera o horário lá, e uma varredura cancela reservas órfãs sem tocar nas outras.',
+      ],
+      'meus-gastos': [
+        'Orçamento estourado na tela vira alerta enviado pelo notifica-api: o e-mail chega no Mailpit do serviço e nada sai pelo e-mail local.',
+        'Reenviar o mesmo alerta com a mesma Idempotency-Key devolve a mensagem original (status sent) — um e-mail só.',
+        'O adaptador dos alertas e convites é testado também com as respostas reais do notifica-api (problem+json).',
+      ],
+    },
+  },
+  en: {
+    title: 'Ecosystem',
+    description: 'How the products use in-house services and what the cross-system tests prove.',
+    intro:
+      'What kept repeating across products became a service with an API: each product talks to it through an adapter with a local default driver, so nothing stops if the service goes down. And the adapter is not tested only against a fake — in each product’s CI, a job builds the service from source, on a shared Docker network, and walks through the real flow.',
+    alt: 'Torque uses agenda-api for its service bays and receives the signed webhook back, asks doc-forge for the quote PDF and sends reminders through notifica-api; ZenFisio uses agenda-api; Meus Gastos sends budget alerts through notifica-api.',
+    caption: 'Every arrow has an "Ecosystem e2e" job in the product’s CI (diagram labels in Portuguese).',
+    services: 'Services',
+    proves: 'What the cross-system e2e proves',
+    ci: (p: string) => `${p} CI`,
+    papeis: {
+      'agenda-api': 'scheduling and bookings without overlaps',
+      'notifica-api': 'e-mail and WhatsApp with a queue and deduplication',
+      'doc-forge': 'PDF from a real browser and PDF manipulation',
+    },
+    provas: {
+      torque: [
+        'A bay booking made on screen shows up confirmed in agenda-api; the same slot, taken there, is refused here.',
+        'A cancellation made in agenda-api arrives through a signed webhook and disappears from Torque’s board.',
+        'The quote PDF comes from doc-forge, with the local fallback switched off.',
+        'The service reminder is delivered by notifica-api and shows up in the service’s Mailpit.',
+      ],
+      zenfisio: [
+        'An appointment booked in the clinic is confirmed in agenda-api, findable by its external reference.',
+        'A slot taken there by another system answers 409 here, without saving anything halfway.',
+        'Cancelling in the clinic frees the slot there, and a sweep cancels orphan bookings without touching the others.',
+      ],
+      'meus-gastos': [
+        'A budget overrun on screen becomes an alert sent by notifica-api: the e-mail lands in the service’s Mailpit and nothing goes out through local e-mail.',
+        'Resending the same alert with the same Idempotency-Key returns the original message (status sent) — a single e-mail.',
+        'The alerts and invitations adapter is also tested against notifica-api’s real responses (problem+json).',
+      ],
+    },
+  },
+}[lang];
+const provas = [
+  { produto: 'Torque', id: 'torque', repo: 'mechanical_project' },
+  { produto: 'ZenFisio', id: 'zenfisio', repo: 'clinica' },
+  { produto: 'Meus Gastos', id: 'meus-gastos', repo: 'meusGastosMensais' },
+] as const;
+const servicos = ['agenda-api', 'notifica-api', 'doc-forge'] as const;
+---
+
+<Base title={t.title} description={t.description}>
+  <h1 class="text-3xl font-bold tracking-tight">{t.title}</h1>
+  <p class="mt-4 max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300">{t.intro}</p>
+
+  <figure class="mt-8">
+    <a href="/diagramas/ecossistema.svg" class="block rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800">
+      <img src="/diagramas/ecossistema.svg" alt={t.alt} class="h-auto w-full" width="1200" height="600" loading="lazy" decoding="async" />
+    </a>
+    <figcaption class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{t.caption}</figcaption>
+  </figure>
+
+  <h2 class="mt-10 text-xl font-semibold">{t.services}</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+    {servicos.map((s) => <li><a class={link} href={casePath(lang, s)}>{s}</a> — {t.papeis[s]}</li>)}
+  </ul>
+
+  <h2 class="mt-10 text-xl font-semibold">{t.proves}</h2>
+  {
+    provas.map((p) => (
+      <section class="mt-6" aria-labelledby={`prova-${p.repo}`}>
+        <h3 id={`prova-${p.repo}`} class="font-medium">
+          <a class={link} href={casePath(lang, p.id)}>{p.produto}</a>
+        </h3>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
+          {t.provas[p.id].map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mt-2 text-sm">
+          <a class={link} href={`https://github.com/Matheus-Henrique-Santos/${p.repo}/actions`}>{t.ci(p.produto)}</a>
+        </p>
+      </section>
+    ))
+  }
+</Base>

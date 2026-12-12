@@ -1,41 +1,45 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n';
 
 interface Props {
   project: CollectionEntry<'projects'>['data'];
+  lang: Lang;
   /** Rota do estudo de caso, quando existe. */
   caseHref?: string;
 }
 
-const { project, caseHref } = Astro.props;
+const { project, lang, caseHref } = Astro.props;
+const t = ui[lang];
+const text = lang === 'en' ? project.en : project;
 const repoUrl = `https://github.com/Matheus-Henrique-Santos/${project.repo}`;
-const kindLabel = { produto: 'Produto', serviço: 'Serviço reutilizável', fintech: 'Fintech' }[project.kind];
+const link = 'font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark';
 ---
 
 <article class="flex flex-col rounded-lg border border-zinc-200 p-5 dark:border-zinc-800">
-  <p class="text-xs font-medium uppercase tracking-wide text-accent dark:text-accent-dark">{kindLabel}</p>
-  <h3 class="mt-1 text-lg font-semibold">{project.name}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{project.summary}</p>
+  <p class="text-xs font-medium uppercase tracking-wide text-accent dark:text-accent-dark">{t.kind[project.kind]}</p>
+  <h3 class="mt-1 text-lg font-semibold">{text.name}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{text.summary}</p>
   <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
-    {project.highlights.map((h) => <li>{h}</li>)}
+    {text.highlights.map((h) => <li>{h}</li>)}
   </ul>
-  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
+  <ul class="mt-4 flex flex-wrap gap-2" aria-label={t.card.techLabel}>
     {project.stack.map((s) => <li class="rounded bg-zinc-100 px-2 py-0.5 font-mono text-xs dark:bg-zinc-900">{s}</li>)}
   </ul>
   <p class="mt-auto flex flex-wrap gap-4 pt-4 text-sm">
     {
       caseHref && (
-        <a class="font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href={caseHref}>
-          Estudo de caso<span class="sr-only"> de {project.name}</span>
+        <a class={link} href={caseHref}>
+          {t.card.caseStudy}<span class="sr-only"> {t.card.of} {text.name}</span>
         </a>
       )
     }
-    <a class="font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href={repoUrl}>
-      Código<span class="sr-only"> de {project.name}</span>
+    <a class={link} href={repoUrl}>
+      {t.card.code}<span class="sr-only"> {t.card.of} {text.name}</span>
     </a>
-    <a class="font-medium underline underline-offset-4 hover:text-accent dark:hover:text-accent-dark" href={`${repoUrl}/actions`}>
-      CI<span class="sr-only"> de {project.name}</span>
+    <a class={link} href={`${repoUrl}/actions`}>
+      CI<span class="sr-only"> {t.card.of} {text.name}</span>
     </a>
-    <span class="text-zinc-600 dark:text-zinc-400">{project.status === 'funcional' ? 'Roda com 1 comando (dev.sh / dev.ps1)' : 'Em andamento'}</span>
+    <span class="text-zinc-600 dark:text-zinc-400">{project.status === 'funcional' ? t.card.runs : t.card.inProgress}</span>
   </p>
 </article>

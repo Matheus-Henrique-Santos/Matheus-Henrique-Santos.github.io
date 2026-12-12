@@ -1,36 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-
-const linhas = [
-  { area: 'Linguagens', itens: 'PHP, TypeScript, Java, Kotlin, Go, Clojure, SQL' },
-  { area: 'Frameworks', itens: 'Laravel 13 (Livewire, Pest), Spring Boot 4, NestJS, Fastify, Reitit' },
-  { area: 'Dados e mensageria', itens: 'PostgreSQL 17, Kafka (KRaft), filas no PostgreSQL (SKIP LOCKED), River' },
-  { area: 'Qualidade', itens: 'Testcontainers, Playwright e2e com screenshots, testes de propriedade, Larastan, OpenAPI validada no CI' },
-  { area: 'Entrega', itens: 'Docker Compose, GitHub Actions, scripts de 1 comando para Windows (PowerShell) e WSL' },
-];
-const principios = [
-  'Dinheiro em centavos inteiros ou BigDecimal, nunca em ponto flutuante.',
-  'Idempotency-Key em toda operação que pode ser repetida pela rede.',
-  'Concorrência resolvida no banco (travas e constraints), provada por teste com várias threads.',
-  'Webhooks assinados com HMAC e proteção contra SSRF.',
-  'Integração entre sistemas por adaptador, com driver local padrão: nada para se um serviço cair.',
-];
+import View from '../views/Stack.astro';
 ---
 
-<Base title="Stack" description="Tecnologias e princípios usados nos projetos.">
-  <h1 class="text-3xl font-bold tracking-tight">Stack</h1>
-  <dl class="mt-6 divide-y divide-zinc-200 dark:divide-zinc-800">
-    {
-      linhas.map((l) => (
-        <div class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr]">
-          <dt class="font-medium">{l.area}</dt>
-          <dd class="text-zinc-700 dark:text-zinc-300">{l.itens}</dd>
-        </div>
-      ))
-    }
-  </dl>
-  <h2 class="mt-10 text-xl font-semibold">Princípios</h2>
-  <ul class="mt-4 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-300">
-    {principios.map((p) => <li>{p}</li>)}
-  </ul>
-</Base>
+<View lang="pt" />

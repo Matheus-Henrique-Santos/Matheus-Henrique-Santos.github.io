@@ -12,7 +12,16 @@
       "Integra agenda-api, notifica-api e doc-forge por adaptadores, com driver local padrão",
       "e2e no CI sobe os quatro sistemas e percorre reserva, lembrete e PDF de ponta a ponta",
       "Pest, Larastan nível 6 e Pint no CI"
-    ]
+    ],
+    "en": {
+      "name": "Torque — auto repair shop management",
+      "summary": "System for auto repair shops: quotes approved by the customer via link, work orders, inventory deduction, payment and handover, with service bay scheduling and an API with tokens.",
+      "highlights": [
+        "Integrates agenda-api, notifica-api and doc-forge through adapters, with a default local driver",
+        "CI e2e spins up all four systems and runs booking, reminder and PDF end to end",
+        "Pest, Larastan level 6 and Pint in CI"
+      ]
+    }
   },
   {
     "id": "zenfisio",
@@ -27,7 +36,16 @@
       "Multi-clínica: cada usuário só enxerga os dados da própria clínica",
       "Agenda pode delegar as reservas ao agenda-api, com varredura de reservas órfãs",
       "Relatórios em Excel e PDF, lembretes por e-mail"
-    ]
+    ],
+    "en": {
+      "name": "ZenFisio — physical therapy clinic",
+      "summary": "Physical therapy clinic management: scheduling with Brazilian public holidays and session packages, SOAP clinical notes with immutable signatures and an AI assistant that cites its sources.",
+      "highlights": [
+        "Multi-clinic: each user only sees their own clinic's data",
+        "Scheduling can delegate bookings to agenda-api, with a sweep for orphaned bookings",
+        "Excel and PDF reports, email reminders"
+      ]
+    }
   },
   {
     "id": "super-gestao",
@@ -42,7 +60,16 @@
       "Isolamento por tenant testado",
       "Estoque como razão de movimentos (nada de saldo editado à mão)",
       "Pedido de compra dá entrada no estoque ao ser recebido"
-    ]
+    ],
+    "en": {
+      "name": "Super Gestão — purchasing and inventory",
+      "summary": "Multi-tenant purchasing and inventory SaaS for small businesses: suppliers, products, branches and purchase orders, with balances computed from a ledger of immutable movements.",
+      "highlights": [
+        "Tested tenant isolation",
+        "Inventory as a ledger of movements (no hand-edited balances)",
+        "Purchase orders post stock into inventory when received"
+      ]
+    }
   },
   {
     "id": "meus-gastos",
@@ -57,7 +84,16 @@
       "Gráficos SVG gerados no servidor, com tabela equivalente para leitores de tela",
       "Compartilhamento em família",
       "Alertas que podem sair pelo notifica-api"
-    ]
+    ],
+    "en": {
+      "name": "Meus Gastos — personal finance",
+      "summary": "Personal and family finance: accounts, cards, transactions, statement import, per-category budgets, goals and an API — to know where every real (R$) goes without a spreadsheet.",
+      "highlights": [
+        "Server-rendered SVG charts, with an equivalent table for screen readers",
+        "Family sharing",
+        "Alerts that can be sent through notifica-api"
+      ]
+    }
   },
   {
     "id": "ecommerce",
@@ -72,7 +108,16 @@
       "Checkout com token de uso único (sem pedido duplicado em duas abas)",
       "Webhook de pagamento reenfileirado com backoff",
       "Pedido pendente expira e devolve o estoque"
-    ]
+    ],
+    "en": {
+      "name": "Ecommerce Laravel",
+      "summary": "Online store with catalog, cart, checkout, payment, coupons and API, designed as a reference project for the e-commerce domain with tests and CI.",
+      "highlights": [
+        "Checkout with a single-use token (no duplicate order across two tabs)",
+        "Payment webhook re-queued with backoff",
+        "Pending orders expire and return stock to inventory"
+      ]
+    }
   },
   {
     "id": "ledger-api",
@@ -87,7 +132,16 @@
       "Toda transação soma zero; 50 transferências concorrentes fecham o saldo",
       "Idempotency-Key em transferências e lançamentos",
       "Relay do outbox fora da transação de negócio, com evento venenoso isolado"
-    ]
+    ],
+    "en": {
+      "name": "ledger-api — double-entry ledger",
+      "summary": "Ledger for digital accounts: double-entry bookkeeping, idempotent transfers, materialized balances and a transactional outbox to Kafka.",
+      "highlights": [
+        "Every transaction sums to zero; 50 concurrent transfers leave the balance consistent",
+        "Idempotency-Key on transfers and entries",
+        "Outbox relay runs outside the business transaction, with poison events isolated"
+      ]
+    }
   },
   {
     "id": "pix-brcode",
@@ -102,7 +156,16 @@
       "Testes de propriedade: gerar e ler devolve os mesmos dados",
       "Erros por campo em PT-BR e limite de corpo",
       "Swagger UI em /docs"
-    ]
+    ],
+    "en": {
+      "name": "pix-brcode — Pix QR code",
+      "summary": "Library and API to generate and parse BR Codes for Pix (Brazil's instant payment system) in Brazil's Central Bank EMV format, static and dynamic, with CRC16 and PNG images.",
+      "highlights": [
+        "Property-based tests: generating and then parsing returns the same data",
+        "Per-field errors in Brazilian Portuguese and a request body limit",
+        "Swagger UI at /docs"
+      ]
+    }
   },
   {
     "id": "doc-forge",
@@ -117,7 +180,16 @@
       "Multi-cliente por chave de API com escopos e cota",
       "Fila no próprio PostgreSQL com lease e trabalho venenoso isolado",
       "SDKs para TypeScript e Laravel"
-    ]
+    ],
+    "en": {
+      "name": "doc-forge — document API",
+      "summary": "HTML or versioned templates to PDF with a real browser; merge, split, stamp and compress PDFs; images to PDF; queue and signed webhooks.",
+      "highlights": [
+        "Multi-tenant via API keys with scopes and quotas",
+        "Queue in PostgreSQL itself, with leases and poison jobs isolated",
+        "SDKs for TypeScript and Laravel"
+      ]
+    }
   },
   {
     "id": "notifica-api",
@@ -132,7 +204,16 @@
       "Mensagem e job gravados na mesma transação",
       "Janela de silêncio no fuso do destinatário",
       "List-Unsubscribe One-Click (RFC 8058)"
-    ]
+    ],
+    "en": {
+      "name": "notifica-api — notifications",
+      "summary": "Email and WhatsApp notifications with a queue, deduplication, recipient preferences and quiet hours, one-click opt-out and status webhooks.",
+      "highlights": [
+        "Message and job written in the same transaction",
+        "Quiet hours in the recipient's time zone",
+        "List-Unsubscribe One-Click (RFC 8058)"
+      ]
+    }
   },
   {
     "id": "agenda-api",
@@ -147,6 +228,15 @@
       "20 reservas simultâneas no mesmo horário: exatamente uma vence",
       "Páscoa e feriados móveis calculados",
       "Contrato OpenAPI validado contra as respostas reais"
-    ]
+    ],
+    "en": {
+      "name": "agenda-api — scheduling and bookings",
+      "summary": "Pluggable scheduling via API: resources with business hours, national and state holidays, availability, overlap-free bookings, reminders and webhooks.",
+      "highlights": [
+        "20 simultaneous bookings for the same slot: exactly one wins",
+        "Easter and movable holidays computed",
+        "OpenAPI contract validated against real responses"
+      ]
+    }
   }
 ]

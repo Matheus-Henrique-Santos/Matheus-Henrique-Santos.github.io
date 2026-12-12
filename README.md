@@ -4,7 +4,8 @@ Site pessoal publicado em **https://matheus-henrique-santos.github.io**: quem so
 
 - [Astro](https://astro.build) estático + Tailwind CSS 4, sem JavaScript no cliente.
 - Os projetos vêm de `src/data/projects.json`, validados por schema (`src/content.config.ts`): campo faltando quebra o build.
-- Estudos de caso em `src/content/cases/<id>.md` (problema, solução, arquitetura, decisões em 5 linhas, testes e como rodar), publicados em `/projetos/<id>`. Os diagramas são Mermaid em `diagrams/*.mmd`, pré-renderizados para `public/diagramas/*.svg` com `./scripts/render-diagrams.sh` (o site não carrega JavaScript).
+- Português nas rotas da raiz e inglês sob `/en` (`/en/projects`, `/en/ecosystem`, `/en/stack`, `/en/projects/<id>`). As páginas são componentes em `src/views/` que recebem o idioma; rotas e textos de interface ficam em `src/i18n.ts`, e cada página aponta para o par no outro idioma (seletor no cabeçalho e `hreflang`). O texto em inglês de cada projeto fica no campo `en` do `projects.json`, obrigatório no schema.
+- Estudos de caso em `src/content/cases/<id>.md`, com a versão em inglês em `src/content/cases-en/<id>.md` (o build falha se faltar o par) (problema, solução, arquitetura, decisões em 5 linhas, testes e como rodar), publicados em `/projetos/<id>`. Os diagramas são Mermaid em `diagrams/*.mmd`, pré-renderizados para `public/diagramas/*.svg` com `./scripts/render-diagrams.sh` (o site não carrega JavaScript).
 - Deploy pelo GitHub Actions (`.github/workflows/deploy.yml`) a cada push na `main`, só depois de passar: `astro check`, links internos, Lighthouse ≥ 95 nas quatro categorias e Playwright em celular (claro e escuro) e desktop sem rolagem lateral — screenshots e relatórios ficam como artefato do CI.
 
 ## Rodar localmente

@@ -16,14 +16,20 @@ const projects = defineCollection({
     status: z.enum(['funcional', 'em andamento']),
     highlights: z.array(z.string().min(1)).min(1).max(5),
     order: z.number().int().min(1),
+    // Versão em inglês (rotas /en): obrigatória, para o site não sair pela metade.
+    en: z.object({
+      name: z.string().min(1),
+      summary: z.string().min(20).max(320),
+      highlights: z.array(z.string().min(1)).min(1).max(5),
+    }),
   }),
 });
 
-// Estudos de caso: um Markdown por projeto em src/content/cases/<id>.md. O corpo
-// é a seção "Arquitetura"; o resto é tipado e obrigatório.
-const cases = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/cases' }),
-  schema: z.object({
+// Estudos de caso: um Markdown por projeto em src/content/cases/<id>.md (PT) e
+// src/content/cases-en/<id>.md (EN). O corpo é a seção "Arquitetura"; o resto é
+// tipado e obrigatório. A página de cada idioma exige o par do outro.
+const caseSchema = (lang: 'pt' | 'en') =>
+  z.object({
     project: reference('projects'),
     title: z.string().min(1),
     summary: z.string().min(60).max(200),
@@ -46,11 +52,25 @@ const cases = defineCollection({
       login: z
         .string()
         .refine(
-          (v) => v.startsWith('Matheus / 123') || /^[a-z]{2}_dev_matheus_123\b/.test(v) || v.startsWith('sem chave'),
-          'use "Matheus / 123", a chave *_dev_matheus_123 ou "sem chave …"',
+          (v) =>
+            v.startsWith('Matheus / 123') ||
+            /^[a-z]{2}_dev_matheus_123\b/.test(v) ||
+            v.startsWith(lang === 'pt' ? 'sem chave' : 'no key'),
+          lang === 'pt'
+            ? 'use "Matheus / 123", a chave *_dev_matheus_123 ou "sem chave …"'
+            : 'use "Matheus / 123", the *_dev_matheus_123 key or "no key …"',
         ),
     }),
-  }),
+  });
+
+const cases = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/cases' }),
+  schema: caseSchema('pt'),
 });
 
-export const collections = { projects, cases };
+const casesEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/cases-en' }),
+  schema: caseSchema('en'),
+});
+
+export const collections = { projects, cases, casesEn };

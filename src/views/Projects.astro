@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { casePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const casos = new Set((await getCollection(lang === 'pt' ? 'cases' : 'casesEn')).map((c) => c.data.project.id));
+const t = {
+  pt: {
+    title: 'Projetos',
+    description: 'Produtos, projetos fintech e serviços reutilizáveis, com código, CI e como rodar.',
+    intro: (n: number) =>
+      `${n} projetos com código aberto. Cada um tem README em português com "Rodar localmente" (Windows e WSL) e o link do CI.`,
+    groups: { produtos: 'Produtos', fintech: 'Fintech', servicos: 'Serviços reutilizáveis' },
+  },
+  en: {
+    title: 'Projects',
+    description: 'Products, fintech projects and reusable services, with code, CI and how to run them.',
+    intro: (n: number) =>
+      `${n} open-source projects. Each one has a README (in Portuguese) with a "Run locally" section for Windows and WSL and a link to its CI.`,
+    groups: { produtos: 'Products', fintech: 'Fintech', servicos: 'Reusable services' },
+  },
+}[lang];
+const grupos = [
+  { id: 'produtos', titulo: t.groups.produtos, itens: projects.filter((p) => p.data.kind === 'produto') },
+  { id: 'fintech', titulo: t.groups.fintech, itens: projects.filter((p) => p.data.kind === 'fintech') },
+  { id: 'servicos', titulo: t.groups.servicos, itens: projects.filter((p) => p.data.kind === 'serviço') },
+];
+---
+
+<Base title={t.title} description={t.description}>
+  <h1 class="text-3xl font-bold tracking-tight">{t.title}</h1>
+  <p class="mt-3 max-w-3xl text-zinc-700 dark:text-zinc-300">{t.intro(projects.length)}</p>
+  {
+    grupos.map((grupo) => (
+      <section class="mt-10" aria-labelledby={grupo.id}>
+        <h2 id={grupo.id} class="text-xl font-semibold">{grupo.titulo}</h2>
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          {grupo.itens.map((p) => (
+            <ProjectCard project={p.data} lang={lang} caseHref={casos.has(p.id) ? casePath(lang, p.id) : undefined} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>
