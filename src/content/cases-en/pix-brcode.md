@@ -10,7 +10,7 @@ solution:
   - "Warnings when the name or city must be truncated or normalized to fit the standard."
   - "OpenAPI 3.1 with Swagger UI and a request body limit (8 KB → 413) for hostile input."
 diagram:
-  src: /diagramas/pix-brcode.svg
+  src: /diagramas/en/pix-brcode.svg
   alt: "The client system calls the Reitit API to generate, parse or render the QR code; input goes through malli validation and reaches the pure EMV TLV library with CRC16, which returns the copy-and-paste code or the PNG."
 decisions:
   - "Pure functions and plain data — the API is a thin shell over the library, which can be used without HTTP."

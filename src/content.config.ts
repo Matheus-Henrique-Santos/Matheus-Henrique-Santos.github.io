@@ -36,9 +36,10 @@ const caseSchema = (lang: 'pt' | 'en') =>
     problem: z.string().min(80),
     solution: z.array(z.string().min(20)).min(3).max(6),
     diagram: z.object({
+      // PT usa /diagramas/<nome>.svg e EN /diagramas/en/<nome>.svg (rótulos no idioma da página).
       src: z
         .string()
-        .regex(/^\/diagramas\/[a-z0-9-]+\.svg$/)
+        .regex(lang === 'pt' ? /^\/diagramas\/[a-z0-9-]+\.svg$/ : /^\/diagramas\/en\/[a-z0-9-]+\.svg$/, `diagrama fora de ${lang === 'pt' ? '/diagramas/' : '/diagramas/en/'}`)
         .refine((src) => existsSync(`public${src}`), 'diagrama não encontrado em public/diagramas (rode scripts/render-diagrams.sh)'),
       alt: z.string().min(60),
     }),

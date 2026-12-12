@@ -10,7 +10,7 @@ solution:
   - "Per-system API keys with scopes, per-tenant quotas and file types verified by content."
   - "TypeScript SDK and Laravel package; Torque already generates its PDFs through it."
 diagram:
-  src: /diagramas/doc-forge.svg
+  src: /diagramas/en/doc-forge.svg
   alt: "The client system sends HTML, a template or PDFs to the Fastify API; the synchronous renderer or the PostgreSQL queue worker uses the isolated Chromium, stores the result in RustFS or S3 and notifies the client via an HMAC-signed webhook."
 decisions:
   - "Chromium via Playwright, because modern CSS (grid, flex, fonts) has to come out exactly as it does in the browser."

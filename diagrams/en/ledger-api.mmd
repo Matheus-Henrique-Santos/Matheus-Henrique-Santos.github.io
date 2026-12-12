@@ -1,0 +1,7 @@
+flowchart LR
+  cliente["Client system (lg_ key)"] -->|"REST + Idempotency-Key"| api["Spring Boot 4 API"]
+  api --> app["Application (use cases)"]
+  app --> dom["Pure domain (Money, double entry)"]
+  app -->|"FOR UPDATE in id order"| pg[("PostgreSQL 17")]
+  app -->|"same transaction"| outbox[("Outbox")]
+  outbox --> relay["Relay"] --> kafka["Kafka (KRaft)"]

@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "links": "node scripts/check-links.mjs dist",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "diagrams": "bash scripts/render-diagrams.sh"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

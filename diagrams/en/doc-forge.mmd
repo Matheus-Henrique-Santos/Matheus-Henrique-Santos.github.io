@@ -1,0 +1,8 @@
+flowchart LR
+  cliente["Client system (df_ key)"] -->|"HTML, template or PDFs"| api["Fastify 5 API"]
+  api --> pg[("PostgreSQL 17: clients, templates, jobs")]
+  api -->|"synchronous"| render["Isolated Chromium (Playwright)"]
+  pg -->|"leased queue"| worker["Worker"] --> render
+  render --> s3[("RustFS / S3")]
+  api -->|"pdf-lib, Ghostscript"| s3
+  worker -->|"HMAC webhook"| cliente

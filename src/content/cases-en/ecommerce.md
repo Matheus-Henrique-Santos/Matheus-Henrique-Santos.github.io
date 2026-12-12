@@ -10,7 +10,7 @@ solution:
   - Queued order lifecycle emails and a back office with product management and image upload.
   - v1 REST API for catalog and orders with tokens.
 diagram:
-  src: /diagramas/ecommerce.svg
+  src: /diagramas/en/ecommerce.svg
   alt: Store, admin and API call the cart and order use cases, which write to PostgreSQL and publish events to the queue after commit; the payment gateway arrives via HMAC webhook to the queue; the queue sends emails and the scheduler expires unpaid orders.
 decisions:
   - Checkout with SELECT … FOR UPDATE on products in id order — no deadlocks, and the last unit is never sold twice.

@@ -10,7 +10,7 @@ solution:
   - Bank connection through an Open Finance aggregator, with an HMAC webhook and an offline demo bank.
   - Family with invitations and roles (member and read-only) and a v1 REST API with permission-scoped tokens.
 diagram:
-  src: /diagramas/meus-gastos.svg
+  src: /diagramas/en/meus-gastos.svg
   alt: Livewire screens, the API and the scheduler write through the Ledger, the single write path, which persists to PostgreSQL; the bank aggregator arrives via HMAC webhook to the queue, which runs the OFX/CSV importer; budget alerts go out by email or through notifica-api.
 decisions:
   - A single write path (Ledger) — sign, category and both legs of a transfer in a single transaction.

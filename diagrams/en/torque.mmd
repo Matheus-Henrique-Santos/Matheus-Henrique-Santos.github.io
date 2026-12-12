@@ -1,0 +1,10 @@
+flowchart LR
+  web["Web app (Blade + Livewire)"] --> pg[("PostgreSQL 16")]
+  api["REST API v1 (Sanctum)"] --> pg
+  web --> fila["Queue (worker)"]
+  agendador["Scheduler (reminders)"] --> fila
+  fila --> mail["Mailpit / SMTP"]
+  web -->|"SCHEDULING_DRIVER"| agenda["agenda-api"]
+  agenda -->|"HMAC webhook"| api
+  web -->|"DOCUMENTS_DRIVER"| docforge["doc-forge (PDF)"]
+  fila -->|"NOTIFY_DRIVER"| notifica["notifica-api"]

@@ -10,7 +10,7 @@ solution:
   - "Reminders with configurable lead time and booking.* events delivered via HMAC-signed webhooks."
   - "Torque and ZenFisio already use agenda-api through an adapter, tested against the real service in CI."
 diagram:
-  src: /diagramas/agenda-api.svg
+  src: /diagramas/en/agenda-api.svg
   alt: "Torque and ZenFisio call the Fastify API with their own ag_ keys; availability accounts for business hours, exceptions and holidays, the booking is stored in PostgreSQL without overlap, and the database-backed queue delivers reminders and HMAC webhooks back to the systems."
 decisions:
   - "Node 24 + TypeScript + Fastify 5 + zod 4, with PostgreSQL 17 as the source of truth and no Redis."

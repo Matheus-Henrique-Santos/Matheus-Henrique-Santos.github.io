@@ -10,7 +10,7 @@ solution:
   - Restocking suggestions per branch and lowest-cost supplier, which become draft orders, plus a daily email alert.
   - Queued CSV product import with per-row errors, team with roles and invitations, audit log and a v1 REST API with tokens.
 diagram:
-  src: /diagramas/super-gestao.svg
+  src: /diagramas/en/super-gestao.svg
   alt: The Laravel web app and API call the domain (StockLedger and ReorderPlanner), which writes to PostgreSQL; CSV import and invitations go to the queue, the scheduler triggers the daily restocking run and the queue sends emails.
 decisions:
   - Single database with tenant_id and isolation that fails closed — with no company in context, no query returns data.

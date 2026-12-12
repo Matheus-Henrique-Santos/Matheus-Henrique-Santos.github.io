@@ -1,0 +1,9 @@
+flowchart LR
+  web["Livewire screens"] --> ledger["Ledger (single writer)"]
+  api["REST API v1 (Sanctum)"] --> ledger
+  banco["Bank aggregator"] -->|"HMAC webhook"| fila["Queue (worker)"]
+  fila --> imp["OFX/CSV importer"]
+  imp --> ledger
+  agendador["Scheduler (recurring entries)"] --> ledger
+  ledger --> pg[("PostgreSQL 16")]
+  ledger -->|"80/100% alerts"| aviso["Email or notifica-api"]

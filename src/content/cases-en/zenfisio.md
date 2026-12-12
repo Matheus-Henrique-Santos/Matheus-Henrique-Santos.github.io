@@ -10,7 +10,7 @@ solution:
   - AI assistant that proposes corrections as a diff with personal data masked, searches PubMed for evidence validating each PMID and answers questions about patient history citing the source excerpt.
   - Daily dashboard, email reminders 24 h in advance and reports in Excel and PDF.
 diagram:
-  src: /diagramas/zenfisio.svg
+  src: /diagramas/en/zenfisio.svg
   alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
 decisions:
   - A single availability rule in pure functions for both searching and booking — every slot offered can actually be booked.

@@ -1,0 +1,10 @@
+flowchart LR
+  web["React 19 + Vite web app"] -->|"REST + JWT"| api["NestJS 11 API"]
+  api --> pg[("PostgreSQL 16 + pgvector")]
+  api --> redis[("Redis / Bull")]
+  redis --> worker["Reminder jobs"]
+  worker --> smtp["Mailpit / SMTP"]
+  api -->|"masked text"| llm["AI provider"]
+  api -->|"E-utilities"| pubmed["PubMed"]
+  api -->|"SCHEDULING_DRIVER"| agenda["agenda-api"]
+  agenda -->|"HMAC webhook"| api

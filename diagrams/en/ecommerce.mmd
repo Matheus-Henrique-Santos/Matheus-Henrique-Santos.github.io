@@ -1,0 +1,9 @@
+flowchart LR
+  web["Store and admin (Livewire)"] --> dominio["Use cases: cart, order"]
+  api["REST API v1 (Sanctum)"] --> dominio
+  gateway["Payment gateway"] -->|"HMAC webhook"| fila["Queue (worker)"]
+  fila --> dominio
+  dominio --> pg[("PostgreSQL 16")]
+  dominio -->|"events after commit"| fila
+  fila --> mail["Mailpit / SMTP"]
+  agendador["Scheduler (expires orders)"] --> dominio

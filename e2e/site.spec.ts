@@ -54,6 +54,7 @@ for (const slug of estudos) {
     await expect(page.locator('#decisoes + ol > li')).toHaveCount(5);
     const diagrama = page.locator('figure img');
     await expect(diagrama).toHaveAttribute('alt', /.{60,}/);
+    await expect(diagrama).toHaveAttribute('src', `/diagramas/${slug}.svg`);
     await diagrama.scrollIntoViewIfNeeded();
     await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('link', { name: 'Código no GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\/Matheus-Henrique-Santos\//);
@@ -109,11 +110,15 @@ for (const slug of estudos) {
     const resposta = await page.goto(`/en/projects/${slug}`);
     expect(resposta?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    for (const secao of ['Problem', 'Solution', 'Architecture', 'Decisions in 5 lines', 'Tests and CI', 'How to run']) {
+    for (const secao of ['Problem', 'Solution', 'Architecture', 'Five key decisions', 'Tests and CI', 'How to run']) {
       await expect(page.getByRole('heading', { level: 2, name: secao })).toBeVisible();
     }
     await expect(page.locator('#decisoes + ol > li')).toHaveCount(5);
-    await expect(page.locator('figure img')).toHaveAttribute('alt', /.{60,}/);
+    const diagrama = page.locator('figure img');
+    await expect(diagrama).toHaveAttribute('alt', /.{60,}/);
+    await expect(diagrama).toHaveAttribute('src', `/diagramas/en/${slug}.svg`);
+    await diagrama.scrollIntoViewIfNeeded();
+    await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\/Matheus-Henrique-Santos\//);
     await expect(page.locator('pre code').first()).toContainText('./dev.sh');
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -161,6 +166,24 @@ test('404 não é indexada nem tem canonical', async ({ request }) => {
   const html = await (await request.get('/nao-existe')).text();
   expect(html).toContain('<meta name="robots" content="noindex">');
   expect(html).not.toContain('rel="canonical"');
+});
+
+// Diagramas com rótulos no idioma da página: EN em /diagramas/en/, um para cada PT.
+test('ecossistema usa o diagrama do idioma da página', async ({ page }) => {
+  for (const [rota, src] of [['/ecossistema/', '/diagramas/ecossistema.svg'], ['/en/ecosystem/', '/diagramas/en/ecossistema.svg']]) {
+    await page.goto(rota);
+    await expect(page.locator('figure img')).toHaveAttribute('src', src);
+    await expect(page.locator('figure a')).toHaveAttribute('href', src);
+  }
+  await expect(page.locator('figcaption')).not.toContainText('Portuguese');
+});
+
+test('diagramas em inglês têm rótulos em inglês', async ({ request }) => {
+  // O Mermaid quebra cada rótulo em <tspan> por palavra.
+  const svg = await (await request.get('/diagramas/en/torque.svg')).text();
+  expect(svg).toContain('>Scheduler</tspan>');
+  expect(svg).not.toContain('>Agendador</tspan>');
+  expect(await (await request.get('/diagramas/torque.svg')).text()).toContain('>Agendador</tspan>');
 });
 
 test('estudo de caso marca "Projetos" como seção atual no menu', async ({ page }) => {

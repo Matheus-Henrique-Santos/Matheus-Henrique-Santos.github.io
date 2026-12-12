@@ -10,7 +10,7 @@ solution:
   - "Events published through a transactional outbox and a relay to Kafka, with poison-message handling."
   - "Cursor-paginated statement, reconciliation (debits = credits) and multi-tenant API keys with an admin scope."
 diagram:
-  src: /diagramas/ledger-api.svg
+  src: /diagramas/en/ledger-api.svg
   alt: "The client system calls the Spring Boot API with an Idempotency-Key; the application uses the pure domain, locks the accounts in PostgreSQL in id order and writes the event to the outbox in the same transaction, which a relay publishes to Kafka."
 decisions:
   - "Cents as long with Math.*Exact arithmetic — overflow is an error and never wraps around; BigDecimal only for rates."

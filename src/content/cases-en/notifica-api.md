@@ -10,7 +10,7 @@ solution:
   - "WhatsApp Cloud API with an approved template and an encrypted token; plain-text + HTML email over SMTP."
   - "HMAC-signed status webhooks, a TypeScript SDK and a Laravel package."
 diagram:
-  src: /diagramas/notifica-api.svg
+  src: /diagramas/en/notifica-api.svg
   alt: "The client system sends the message with a dedupe_key to the Go API; the request and the River queue job are written in the same PostgreSQL transaction, and workers apply preferences and quiet hours before delivering by email or WhatsApp and notifying the client via an HMAC webhook."
 decisions:
   - "Go with the standard library's net/http — dispatching is concurrent I/O and the final binary is small."

@@ -14,6 +14,8 @@ const ROUTES = {
 export type RouteKey = keyof typeof ROUTES;
 
 export const route = (lang: Lang, key: RouteKey): string => ROUTES[key][lang];
+/** Diagrama pré-renderizado do idioma (scripts/render-diagrams.sh): PT na raiz, EN em /diagramas/en/. */
+export const diagramSrc = (lang: Lang, name: string): string => `/diagramas/${lang === 'pt' ? '' : 'en/'}${name}.svg`;
 export const casePath = (lang: Lang, id: string): string => `${ROUTES.projects[lang]}${id}/`;
 
 const clean = (pathname: string) => pathname.replace(/\/$/, '') || '/';
@@ -99,8 +101,8 @@ export const ui = {
       problem: 'Problem',
       solution: 'Solution',
       architecture: 'Architecture',
-      diagramHint: 'Open the diagram at full size by clicking it (labels in Portuguese).',
-      decisions: 'Decisions in 5 lines',
+      diagramHint: 'Open the diagram at full size by clicking it.',
+      decisions: 'Five key decisions',
       tests: 'Tests and CI',
       run: 'How to run',
       needsDocker: 'Requires Docker (on Windows, Docker Desktop with WSL2).',
