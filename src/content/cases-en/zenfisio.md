@@ -11,7 +11,7 @@ solution:
   - Daily dashboard, email reminders 24 h in advance and reports in Excel and PDF.
 diagram:
   src: /diagramas/en/zenfisio.svg
-  alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
+  alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email directly or through notifica-api, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
 decisions:
   - A single availability rule in pure functions for both searching and booking — every slot offered can actually be booked.
   - Capacity checked under pg_advisory_xact_lock in the same transaction as the INSERT — two simultaneous requests never take the last slot.
@@ -37,4 +37,6 @@ AI is a product feature with explicit boundaries: text leaves the server with pe
 masked, the suggestion comes back as a diff for the practitioner to accept or reject, and every citation (a PubMed PMID or
 an excerpt of the history retrieved with pgvector) is verified on the server before it appears on screen. The schedule can
 delegate bookings to [agenda-api](https://github.com/Matheus-Henrique-Santos/agenda-api), with a sweep for
-orphaned bookings.
+orphaned bookings, and reminder, confirmation and cancellation emails can go out through
+[notifica-api](https://github.com/Matheus-Henrique-Santos/notifica-api) (`NOTIFY_DRIVER=notifica-api`), with a
+deduplication key per appointment — the API e2e checks in the service's Mailpit that the reminder arrives only once.

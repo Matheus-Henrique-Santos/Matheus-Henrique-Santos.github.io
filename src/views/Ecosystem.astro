@@ -15,7 +15,7 @@ const t = {
     description: 'Como os produtos usam os serviços próprios e o que os testes cruzados provam.',
     intro:
       'O que se repetia entre os produtos virou serviço com API: cada produto fala com ele por um adaptador com driver local padrão, então nada para se o serviço cair. E o adaptador não é testado só contra um fake — no CI de cada produto, um job sobe o serviço a partir do código-fonte, numa rede Docker compartilhada, e percorre o fluxo de verdade.',
-    alt: 'Torque usa a agenda-api para os boxes e recebe de volta o webhook assinado, pede o PDF do orçamento ao doc-forge e envia lembretes pelo notifica-api; o ZenFisio usa a agenda-api; o Meus Gastos envia alertas de orçamento pelo notifica-api.',
+    alt: 'Torque usa a agenda-api para os boxes e recebe de volta o webhook assinado, pede o PDF do orçamento ao doc-forge e envia lembretes pelo notifica-api; o ZenFisio usa a agenda-api e envia lembretes, confirmações e cancelamentos pelo notifica-api; o Meus Gastos envia alertas de orçamento pelo notifica-api.',
     caption: 'Cada seta tem um job "Ecosystem e2e" no CI do produto.',
     services: 'Serviços',
     proves: 'O que o e2e cruzado prova',
@@ -36,6 +36,7 @@ const t = {
         'O agendamento feito na clínica fica confirmado na agenda-api, encontrável pela referência externa.',
         'Horário tomado lá por outro sistema responde 409 aqui, sem gravar nada pela metade.',
         'Cancelar na clínica libera o horário lá, e uma varredura cancela reservas órfãs sem tocar nas outras.',
+        'Com NOTIFY_DRIVER=notifica-api, o lembrete sai pelo notifica-api e chega uma única vez no Mailpit do serviço, mesmo com o job repetido; confirmação e cancelamento também; uma chave recusada encerra o job sem novas tentativas.',
       ],
       'meus-gastos': [
         'Orçamento estourado na tela vira alerta enviado pelo notifica-api: o e-mail chega no Mailpit do serviço e nada sai pelo e-mail local.',
@@ -49,7 +50,7 @@ const t = {
     description: 'How the products use in-house services and what the cross-system tests prove.',
     intro:
       'What kept repeating across products became a service with an API: each product talks to it through an adapter with a local default driver, so nothing stops if the service goes down. And the adapter is not tested only against a fake — in each product’s CI, a job builds the service from source, on a shared Docker network, and walks through the real flow.',
-    alt: 'Torque uses agenda-api for its service bays and receives the signed webhook back, asks doc-forge for the quote PDF and sends reminders through notifica-api; ZenFisio uses agenda-api; Meus Gastos sends budget alerts through notifica-api.',
+    alt: 'Torque uses agenda-api for its service bays and receives the signed webhook back, asks doc-forge for the quote PDF and sends reminders through notifica-api; ZenFisio uses agenda-api and sends reminders, confirmations and cancellations through notifica-api; Meus Gastos sends budget alerts through notifica-api.',
     caption: 'Every arrow has an "Ecosystem e2e" job in the product’s CI.',
     services: 'Services',
     proves: 'What the cross-system e2e proves',
@@ -70,6 +71,7 @@ const t = {
         'An appointment booked in the clinic is confirmed in agenda-api, findable by its external reference.',
         'A slot taken there by another system answers 409 here, without saving anything halfway.',
         'Cancelling in the clinic frees the slot there, and a sweep cancels orphan bookings without touching the others.',
+        'With NOTIFY_DRIVER=notifica-api, the reminder goes out through notifica-api and lands exactly once in the service’s Mailpit, even when the job runs again; confirmations and cancellations too; a rejected key ends the job without retries.',
       ],
       'meus-gastos': [
         'A budget overrun on screen becomes an alert sent by notifica-api: the e-mail lands in the service’s Mailpit and nothing goes out through local e-mail.',

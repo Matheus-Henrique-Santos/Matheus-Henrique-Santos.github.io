@@ -76,6 +76,17 @@ test('ecossistema mostra o diagrama e liga cada produto e serviço ao seu estudo
   }
 });
 
+test('ecossistema mostra o ZenFisio usando o notifica-api nas duas línguas', async ({ page }) => {
+  for (const [rota, prova, alt] of [
+    ['/ecossistema/', 'Com NOTIFY_DRIVER=notifica-api', /ZenFisio usa a agenda-api e envia lembretes.*notifica-api/],
+    ['/en/ecosystem/', 'With NOTIFY_DRIVER=notifica-api', /ZenFisio uses agenda-api and sends reminders.*notifica-api/],
+  ] as const) {
+    await page.goto(rota);
+    await expect(page.locator('section[aria-labelledby="prova-clinica"]')).toContainText(prova);
+    await expect(page.locator('figure img')).toHaveAttribute('alt', alt);
+  }
+});
+
 // Versão em inglês (/en): mesmas páginas, mesmos estudos de caso.
 const paginasEn = [
   { rota: '/en/', titulo: 'Matheus Henrique', pt: '/' },

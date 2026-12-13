@@ -11,7 +11,7 @@ solution:
   - Painel do dia, lembretes por e-mail 24 h antes e relatórios em Excel e PDF.
 diagram:
   src: /diagramas/zenfisio.svg
-  alt: A web React chama a API NestJS por REST com JWT; a API grava no PostgreSQL com pgvector, enfileira lembretes no Redis para jobs que enviam e-mail, envia texto mascarado ao provedor de IA, consulta o PubMed e, opcionalmente, delega reservas à agenda-api, que devolve webhooks assinados.
+  alt: A web React chama a API NestJS por REST com JWT; a API grava no PostgreSQL com pgvector, enfileira lembretes no Redis para jobs que enviam e-mail direto ou pelo notifica-api, envia texto mascarado ao provedor de IA, consulta o PubMed e, opcionalmente, delega reservas à agenda-api, que devolve webhooks assinados.
 decisions:
   - Uma única regra de disponibilidade em funções puras para buscar e para marcar — todo horário oferecido pode de fato ser marcado.
   - Capacidade checada sob pg_advisory_xact_lock na mesma transação do INSERT — duas requisições simultâneas nunca ocupam a última vaga.
@@ -37,4 +37,6 @@ A IA é uma funcionalidade do produto, com limites explícitos: o texto sai do s
 mascarados, a sugestão volta como diff para o profissional aceitar ou não, e toda citação (PMID do PubMed ou
 trecho do histórico recuperado com pgvector) é conferida no servidor antes de aparecer na tela. A agenda pode
 delegar as reservas à [agenda-api](https://github.com/Matheus-Henrique-Santos/agenda-api), com varredura de
-reservas órfãs.
+reservas órfãs, e os e-mails de lembrete, confirmação e cancelamento podem sair pelo
+[notifica-api](https://github.com/Matheus-Henrique-Santos/notifica-api) (`NOTIFY_DRIVER=notifica-api`), com chave de
+deduplicação por atendimento — o e2e da API confere no Mailpit do serviço que o lembrete chega uma vez só.
