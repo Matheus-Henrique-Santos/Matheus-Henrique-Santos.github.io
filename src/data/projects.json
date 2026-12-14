@@ -24,9 +24,9 @@
     }
   },
   {
-    "id": "zenfisio",
+    "id": "controlador-agendas",
     "order": 2,
-    "name": "ZenFisio — clínica de fisioterapia",
+    "name": "controlador_agendas — clínica de fisioterapia",
     "repo": "clinica",
     "kind": "produto",
     "summary": "Gestão de clínicas de fisioterapia: agenda com feriados brasileiros e pacotes de sessões, prontuário SOAP com assinatura imutável e assistente de IA que cita a fonte.",
@@ -38,7 +38,7 @@
       "Relatórios em Excel e PDF, lembretes por e-mail"
     ],
     "en": {
-      "name": "ZenFisio — physical therapy clinic",
+      "name": "controlador_agendas — physical therapy clinic",
       "summary": "Physical therapy clinic management: scheduling with Brazilian public holidays and session packages, SOAP clinical notes with immutable signatures and an AI assistant that cites its sources.",
       "highlights": [
         "Multi-clinic: each user only sees their own clinic's data",

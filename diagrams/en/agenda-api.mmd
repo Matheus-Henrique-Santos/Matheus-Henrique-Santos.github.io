@@ -1,6 +1,6 @@
 flowchart LR
   torque["Torque"] -->|"ag_ key"| api["Fastify 5 API"]
-  zen["ZenFisio"] -->|"ag_ key"| api
+  zen["controlador_agendas"] -->|"ag_ key"| api
   api --> disp["Availability: working hours, exceptions, holidays"]
   api -->|"no overlapping bookings"| pg[("PostgreSQL 17")]
   pg --> fila["Queue in PostgreSQL"]

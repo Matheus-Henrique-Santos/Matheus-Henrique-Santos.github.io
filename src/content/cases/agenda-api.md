@@ -8,10 +8,10 @@ solution:
   - Feriados nacionais e por UF e disponibilidade calculada em slots.
   - Reservas, remarcação e cancelamento com Idempotency-Key e capacidade respeitada sob concorrência.
   - Lembretes por antecedência configurável e eventos booking.* entregues por webhook assinado com HMAC.
-  - Torque e ZenFisio já usam a agenda-api por adaptador, testados contra o serviço real no CI.
+  - Torque e controlador_agendas já usam a agenda-api por adaptador, testados contra o serviço real no CI.
 diagram:
   src: /diagramas/agenda-api.svg
-  alt: Torque e ZenFisio chamam a API Fastify com chaves ag_ próprias; a disponibilidade considera expediente, exceções e feriados, a reserva é gravada no PostgreSQL sem sobreposição e a fila no banco entrega lembretes e webhooks HMAC de volta aos sistemas.
+  alt: Torque e controlador_agendas chamam a API Fastify com chaves ag_ próprias; a disponibilidade considera expediente, exceções e feriados, a reserva é gravada no PostgreSQL sem sobreposição e a fila no banco entrega lembretes e webhooks HMAC de volta aos sistemas.
 decisions:
   - Node 24 + TypeScript + Fastify 5 + zod 4, com o PostgreSQL 17 como fonte da verdade e sem Redis.
   - Cada reserva trava a agenda do recurso com pg_advisory_xact_lock antes de contar as ocupações.
@@ -21,7 +21,7 @@ decisions:
 tests:
   - Vitest com PostgreSQL real (Testcontainers), incluindo 20 pedidos simultâneos no mesmo horário.
   - Teste de contrato das respostas reais contra os schemas da OpenAPI (ajv).
-  - Torque e ZenFisio sobem a agenda-api do código-fonte no CI e conferem reserva, conflito e cancelamento por webhook.
+  - Torque e controlador_agendas sobem a agenda-api do código-fonte no CI e conferem reserva, conflito e cancelamento por webhook.
 run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git && cd agenda-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git; cd agenda-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1

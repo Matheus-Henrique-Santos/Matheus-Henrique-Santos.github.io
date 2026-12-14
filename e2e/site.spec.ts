@@ -33,7 +33,7 @@ test('endereço inexistente responde 404 com volta ao início', async ({ page })
 });
 
 const estudos = [
-  'torque', 'zenfisio', 'super-gestao', 'meus-gastos', 'ecommerce',
+  'torque', 'controlador-agendas', 'super-gestao', 'meus-gastos', 'ecommerce',
   'ledger-api', 'pix-brcode', 'doc-forge', 'notifica-api', 'agenda-api',
 ];
 
@@ -71,15 +71,15 @@ test('ecossistema mostra o diagrama e liga cada produto e serviço ao seu estudo
   await expect(diagrama).toHaveAttribute('alt', /.{60,}/);
   await diagrama.scrollIntoViewIfNeeded();
   await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-  for (const slug of ['torque', 'zenfisio', 'meus-gastos', 'agenda-api', 'notifica-api', 'doc-forge']) {
+  for (const slug of ['torque', 'controlador-agendas', 'meus-gastos', 'agenda-api', 'notifica-api', 'doc-forge']) {
     await expect(page.locator(`main a[href="/projetos/${slug}/"]`).first()).toBeVisible();
   }
 });
 
-test('ecossistema mostra o ZenFisio usando o notifica-api nas duas línguas', async ({ page }) => {
+test('ecossistema mostra o controlador_agendas usando o notifica-api nas duas línguas', async ({ page }) => {
   for (const [rota, prova, alt] of [
-    ['/ecossistema/', 'Com NOTIFY_DRIVER=notifica-api', /ZenFisio usa a agenda-api e envia lembretes.*notifica-api/],
-    ['/en/ecosystem/', 'With NOTIFY_DRIVER=notifica-api', /ZenFisio uses agenda-api and sends reminders.*notifica-api/],
+    ['/ecossistema/', 'Com NOTIFY_DRIVER=notifica-api', /controlador_agendas usa a agenda-api e envia lembretes.*notifica-api/],
+    ['/en/ecosystem/', 'With NOTIFY_DRIVER=notifica-api', /controlador_agendas uses agenda-api and sends reminders.*notifica-api/],
   ] as const) {
     await page.goto(rota);
     await expect(page.locator('section[aria-labelledby="prova-clinica"]')).toContainText(prova);

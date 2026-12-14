@@ -1,7 +1,7 @@
 ---
-project: zenfisio
-title: ZenFisio — physical therapy clinic
-summary: Case study of ZenFisio, physical therapy clinic management in NestJS and React with concurrent scheduling, immutable clinical records and AI that cites its sources.
+project: controlador-agendas
+title: controlador_agendas — physical therapy clinic
+summary: Case study of controlador_agendas, physical therapy clinic management in NestJS and React with concurrent scheduling, immutable clinical records and AI that cites its sources.
 problem: Physical therapy clinics need a schedule with controlled overlap (group Pilates), session packages and Brazilian public holidays, plus clinical records with legal validity — and each clinic must only see its own data.
 solution:
   - Interactive drag-and-drop schedule, concurrent capacity per practitioner and search for the next open slots, respecting working hours, absences and holidays.
@@ -10,7 +10,7 @@ solution:
   - AI assistant that proposes corrections as a diff with personal data masked, searches PubMed for evidence validating each PMID and answers questions about patient history citing the source excerpt.
   - Daily dashboard, email reminders 24 h in advance and reports in Excel and PDF.
 diagram:
-  src: /diagramas/en/zenfisio.svg
+  src: /diagramas/en/controlador-agendas.svg
   alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email directly or through notifica-api, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
 decisions:
   - A single availability rule in pure functions for both searching and booking — every slot offered can actually be booked.
@@ -23,8 +23,8 @@ tests:
   - Web with oxlint, Vitest, Testing Library and axe-core.
   - Playwright in the browser — login, patient, signing a progress note, front-desk permissions and scheduling in the clinic's time zone; the API e2e builds the real agenda-api from source.
 run:
-  wsl: git clone https://github.com/Matheus-Henrique-Santos/clinica.git zenfisio && cd zenfisio && ./dev.sh
-  windows: git clone https://github.com/Matheus-Henrique-Santos/clinica.git zenfisio; cd zenfisio; powershell -ExecutionPolicy Bypass -File .\dev.ps1
+  wsl: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas && cd controlador-agendas && ./dev.sh
+  windows: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas; cd controlador-agendas; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8041
   login: Matheus / 123 (requires Node 22+ and Docker; API at http://localhost:8040/docs)
 ---

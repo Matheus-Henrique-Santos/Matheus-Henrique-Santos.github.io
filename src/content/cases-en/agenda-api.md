@@ -8,10 +8,10 @@ solution:
   - "National and state-level holidays, with availability computed in slots."
   - "Bookings, rescheduling and cancellation with an Idempotency-Key and capacity enforced under concurrency."
   - "Reminders with configurable lead time and booking.* events delivered via HMAC-signed webhooks."
-  - "Torque and ZenFisio already use agenda-api through an adapter, tested against the real service in CI."
+  - "Torque and controlador_agendas already use agenda-api through an adapter, tested against the real service in CI."
 diagram:
   src: /diagramas/en/agenda-api.svg
-  alt: "Torque and ZenFisio call the Fastify API with their own ag_ keys; availability accounts for business hours, exceptions and holidays, the booking is stored in PostgreSQL without overlap, and the database-backed queue delivers reminders and HMAC webhooks back to the systems."
+  alt: "Torque and controlador_agendas call the Fastify API with their own ag_ keys; availability accounts for business hours, exceptions and holidays, the booking is stored in PostgreSQL without overlap, and the database-backed queue delivers reminders and HMAC webhooks back to the systems."
 decisions:
   - "Node 24 + TypeScript + Fastify 5 + zod 4, with PostgreSQL 17 as the source of truth and no Redis."
   - "Each booking locks the resource's schedule with pg_advisory_xact_lock before counting existing bookings."
@@ -21,7 +21,7 @@ decisions:
 tests:
   - "Vitest with a real PostgreSQL (Testcontainers), including 20 simultaneous requests for the same time slot."
   - "Contract tests validating real responses against the OpenAPI schemas (ajv)."
-  - "Torque and ZenFisio spin up agenda-api from source in CI and verify booking, conflict and cancellation via webhook."
+  - "Torque and controlador_agendas spin up agenda-api from source in CI and verify booking, conflict and cancellation via webhook."
 run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git && cd agenda-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git; cd agenda-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1
