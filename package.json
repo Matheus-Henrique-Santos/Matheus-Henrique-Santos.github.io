@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "links": "node scripts/check-links.mjs dist",
+    "repos": "node scripts/check-repos.mjs dist",
     "e2e": "playwright test",
     "diagrams": "bash scripts/render-diagrams.sh",
     "og": "node scripts/render-og.mjs"
