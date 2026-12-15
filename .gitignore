@@ -6,3 +6,8 @@ screenshots/
 lighthouse/
 test-results/
 playwright-report/
+
+# Configuração local de assistentes de código e notas de trabalho
+.claude/
+CLAUDE*.md
+AGENTS.md
