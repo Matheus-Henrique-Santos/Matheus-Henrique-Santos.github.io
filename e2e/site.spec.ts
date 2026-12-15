@@ -59,6 +59,13 @@ for (const slug of estudos) {
     await expect.poll(() => diagrama.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('link', { name: 'Código no GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\/Matheus-Henrique-Santos\//);
     await expect(page.locator('pre code').first()).toContainText('./dev.sh');
+    // Trilha como lista ordenada, com a página atual marcada; comandos sem rolagem lateral escondida.
+    const trilha = page.getByRole('navigation', { name: 'Trilha' });
+    await expect(trilha.locator('ol > li')).toHaveCount(2);
+    await expect(trilha.locator('li[aria-current="page"]')).toHaveCount(1);
+    for (const pre of await page.locator('pre').all()) {
+      expect(await pre.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    }
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(sobra).toBeLessThanOrEqual(0);
     await page.screenshot({ path: `screenshots/${info.project.name}-caso-${slug}.png`, fullPage: true });

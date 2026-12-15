@@ -30,6 +30,10 @@ jobs:
       - run: npm run build
       - name: Links internos
         run: npm run links
+      - name: Repositórios citados existem e são públicos
+        run: npm run repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Lighthouse ≥ 95 nas 4 categorias (desktop)
         run: npx --yes @lhci/cli@0.17.0 autorun
       - name: Playwright (mobile claro/escuro e desktop)
