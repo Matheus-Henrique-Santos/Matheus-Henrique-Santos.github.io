@@ -49,18 +49,18 @@ const caseSchema = (lang: 'pt' | 'en') =>
       wsl: z.string().includes('./dev.sh'),
       windows: z.string().includes('dev.ps1'),
       url: z.url().startsWith('http://localhost:'),
-      // App: login de desenvolvimento; serviço: a chave de API dev; API sem estado: diz que não tem.
+      // Só a credencial (vai num <code> para copiar): app = login de desenvolvimento,
+      // serviço = a chave de API dev, API sem estado = diz que não tem. O resto vai em note.
       login: z
         .string()
         .refine(
-          (v) =>
-            v.startsWith('Matheus / 123') ||
-            /^[a-z]{2}_dev_matheus_123\b/.test(v) ||
-            v.startsWith(lang === 'pt' ? 'sem chave' : 'no key'),
+          (v) => v === 'Matheus / 123' || /^[a-z]{2}_dev_matheus_123$/.test(v) || v === (lang === 'pt' ? 'sem chave' : 'no key'),
           lang === 'pt'
-            ? 'use "Matheus / 123", a chave *_dev_matheus_123 ou "sem chave …"'
-            : 'use "Matheus / 123", the *_dev_matheus_123 key or "no key …"',
+            ? 'use só "Matheus / 123", a chave *_dev_matheus_123 ou "sem chave" (o resto vai em note)'
+            : 'use only "Matheus / 123", the *_dev_matheus_123 key or "no key" (the rest goes in note)',
         ),
+      // Onde entrar, Mailpit, pré-requisito… em texto corrido, fora do <code>.
+      note: z.string().min(5).max(160).optional(),
     }),
   });
 

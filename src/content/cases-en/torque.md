@@ -9,6 +9,7 @@ solution:
   - Scheduling of service bays and lifts with no double booking.
   - Payments by payment method, refunds, PDF receipts and a daily cash register; the car is only handed over once fully paid.
   - Warranty and service reminders by date or mileage, a dashboard, an audit log and an API with narrowly scoped permission tokens.
+  - Moving a vehicle to another customer, quotes with an expiry date and W3C tracing that follows a reminder from Torque to the notifica-api send with the same trace_id.
 diagram:
   src: /diagramas/en/torque.svg
   alt: The Laravel web app and API write to PostgreSQL; the queue and scheduler send emails; through configurable drivers, scheduling goes to agenda-api (which sends back signed webhooks), PDFs to doc-forge and reminders to notifica-api.
@@ -20,13 +21,14 @@ decisions:
   - Scheduling, PDF and notifications behind contracts with a default local driver — without the external services, nothing changes.
 tests:
   - Pest 4 against PostgreSQL 16 on PHP 8.3 and 8.4, Larastan level 6, Pint and dependency auditing.
-  - Playwright on the Docker stack — login, quote → approval via link → work order → inventory → payment → handover, API token and every screen on mobile.
+  - Playwright on the Docker stack — login, quote → approval via link → work order → inventory → payment → handover, API token and every screen on mobile; `./dev.sh validate video` records each flow to watch later.
   - An "Ecosystem e2e" job builds agenda-api, notifica-api and doc-forge from source and verifies booking, cancellation via webhook, PDF and reminders for real.
 run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/mechanical_project.git torque && cd torque && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/mechanical_project.git torque; cd torque; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8030
-  login: Matheus / 123 (Mailpit at http://localhost:8055)
+  login: Matheus / 123
+  note: "Mailpit at http://localhost:8055"
 ---
 
 A Laravel monolith with three roles in the same Docker image: web application (Blade + Livewire) with the v1 REST API,

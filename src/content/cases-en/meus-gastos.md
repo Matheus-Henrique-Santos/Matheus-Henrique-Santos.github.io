@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/meusGastosMensais.git meus-gastos && cd meus-gastos && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/meusGastosMensais.git meus-gastos; cd meus-gastos; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8020
-  login: Matheus / 123 (Mailpit at http://localhost:8045)
+  login: Matheus / 123
+  note: "Mailpit at http://localhost:8045"
 ---
 
 The heart of it is the `Ledger`, the only code allowed to write transactions. Screens, API, importer and recurring transactions

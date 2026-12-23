@@ -8,7 +8,8 @@ solution:
   - "Merge, split, stamp and compress PDFs, and convert images to PDF."
   - "Files kept in S3 storage with expiring signed URLs, or downloaded through the API itself when the client can't reach S3."
   - "Per-system API keys with scopes, per-tenant quotas and file types verified by content."
-  - "TypeScript SDK and Laravel package; Torque already generates its PDFs through it."
+  - "TypeScript SDK and Laravel package; Torque and the clinic already generate PDFs through it."
+  - Images and templates converted in worker threads with a time limit, so /health never stalls, plus cleanup of old payloads and orphaned files.
 diagram:
   src: /diagramas/en/doc-forge.svg
   alt: "The client system sends HTML, a template or PDFs to the Fastify API; the synchronous renderer or the PostgreSQL queue worker uses the isolated Chromium, stores the result in RustFS or S3 and notifies the client via an HMAC-signed webhook."
@@ -26,7 +27,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/doc-forge.git && cd doc-forge && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/doc-forge.git; cd doc-forge; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8100/docs
-  login: df_dev_matheus_123 (dev key, rejected in production)
+  login: df_dev_matheus_123
+  note: dev key, rejected in production
 ---
 
 A Node 24 + TypeScript service with Fastify 5 and zod 4: the API validates requests, stores metadata and jobs in PostgreSQL 17 and

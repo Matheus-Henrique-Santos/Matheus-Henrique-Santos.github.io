@@ -9,6 +9,7 @@ solution:
   - "Per-recipient preferences, link-based opt-out with List-Unsubscribe One-Click and quiet hours in the recipient's time zone."
   - "WhatsApp Cloud API with an approved template and an encrypted token; plain-text + HTML email over SMTP."
   - "HMAC-signed status webhooks, a TypeScript SDK and a Laravel package."
+  - Fair queueing per client and a sweep for stuck messages that never sends twice; W3C tracing from request to send and Prometheus metrics on the internal network only.
 diagram:
   src: /diagramas/en/notifica-api.svg
   alt: "The client system sends the message with a dedupe_key to the Go API; the request and the River queue job are written in the same PostgreSQL transaction, and workers apply preferences and quiet hours before delivering by email or WhatsApp and notifying the client via an HMAC webhook."
@@ -26,7 +27,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/notifica-api.git && cd notifica-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/notifica-api.git; cd notifica-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8090/docs
-  login: nt_dev_matheus_123 (dev key; emails in Mailpit at http://localhost:8095)
+  login: nt_dev_matheus_123
+  note: "dev key; emails in Mailpit at http://localhost:8095"
 ---
 
 A single Go binary with the API and the workers. A message request is validated and rendered immediately (a template error

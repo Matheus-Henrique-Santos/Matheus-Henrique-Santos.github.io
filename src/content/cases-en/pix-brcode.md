@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/pix-brcode.git && cd pix-brcode && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/pix-brcode.git; cd pix-brcode; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8070/docs
-  login: no key (stateless API; nothing is stored)
+  login: no key
+  note: stateless API; nothing is stored
 ---
 
 The core is a Clojure library of pure functions: building and parsing the TLV structure of the EMV standard, computing

@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/ledger-api.git && cd ledger-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/ledger-api.git; cd ledger-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8060/swagger-ui.html
-  login: lg_dev_matheus_123 (dev key, development profile only)
+  login: lg_dev_matheus_123
+  note: dev key, development profile only
 ---
 
 A layered Spring Boot 4 service: the API translates HTTP, the application layer orchestrates the use cases, and the domain —
