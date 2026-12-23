@@ -7,8 +7,8 @@ solution:
   - Agenda interativa com arrastar e soltar, capacidade simultânea por profissional e busca dos próximos horários livres, respeitando jornada, ausências e feriados.
   - Pacotes de sessões com prévia, confirmação e alteração de "esta e as seguintes".
   - Prontuário SOAP com assinatura SHA-256 que trava o registro; correção só por adendo e trilha de acesso para a LGPD.
-  - Assistente de IA que propõe correções em diff com dados pessoais mascarados, busca evidências no PubMed validando cada PMID e responde sobre o histórico citando o trecho de origem.
-  - Painel do dia, lembretes por e-mail 24 h antes e relatórios em Excel e PDF.
+  - Assistente de IA, ligado só com o aceite do dono da clínica e nunca para o paciente que recusou, que propõe correções em diff com dados pessoais mascarados, busca evidências no PubMed validando cada PMID e responde sobre o histórico citando o trecho de origem.
+  - Painel do dia, lembretes por e-mail 24 h antes, recibo da sessão em PDF (local ou pelo doc-forge) e relatórios em Excel e PDF.
 diagram:
   src: /diagramas/controlador-agendas.svg
   alt: A web React chama a API NestJS por REST com JWT; a API grava no PostgreSQL com pgvector, enfileira lembretes no Redis para jobs que enviam e-mail direto ou pelo notifica-api, envia texto mascarado ao provedor de IA, consulta o PubMed e, opcionalmente, delega reservas à agenda-api, que devolve webhooks assinados.
@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas && cd controlador-agendas && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas; cd controlador-agendas; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8041
-  login: Matheus / 123 (precisa de Node 22+ e Docker; API em http://localhost:8040/docs)
+  login: Matheus / 123
+  note: "precisa de Node 22+ e Docker; API em http://localhost:8040/docs"
 ---
 
 Separação clássica entre SPA e API: React 19 com Vite no navegador, NestJS 11 no servidor, TypeORM com migrations

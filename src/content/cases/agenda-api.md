@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git && cd agenda-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/agenda-api.git; cd agenda-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8110/docs
-  login: ag_dev_matheus_123 (chave dev, recusada em produção)
+  login: ag_dev_matheus_123
+  note: chave dev, recusada em produção
 ---
 
 A API calcula a disponibilidade a partir do expediente semanal, das exceções por data e dos feriados do recurso, e

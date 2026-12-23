@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/super-management-app.git && cd super-management-app && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/super-management-app.git; cd super-management-app; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8010
-  login: Matheus / 123 (Mailpit em http://localhost:8035)
+  login: Matheus / 123
+  note: "Mailpit em http://localhost:8035"
 ---
 
 Laravel com Livewire na interface e a mesma camada de domínio atendendo a web e a API. O ponto central é o

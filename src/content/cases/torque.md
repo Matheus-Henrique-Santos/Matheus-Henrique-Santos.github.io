@@ -9,6 +9,7 @@ solution:
   - Agenda de boxes e elevadores sem dupla reserva.
   - Recebimentos por forma de pagamento, estorno, recibo em PDF e caixa do dia; o carro só é entregue quitado.
   - Garantia e lembrete de revisão por data ou km, painel, auditoria e API com tokens de permissão restrita.
+  - Transferência de veículo entre clientes, orçamento com validade e rastreio W3C que segue o lembrete do Torque até o envio pelo notifica-api com o mesmo trace_id.
 diagram:
   src: /diagramas/torque.svg
   alt: App web e API Laravel gravam no PostgreSQL; fila e agendador enviam e-mails; por drivers configuráveis, a agenda vai para a agenda-api (que devolve webhooks assinados), os PDFs para o doc-forge e os lembretes para o notifica-api.
@@ -20,13 +21,14 @@ decisions:
   - Agenda, PDF e notificação atrás de contratos com driver local padrão — sem os serviços externos, nada muda.
 tests:
   - Pest 4 contra PostgreSQL 16 em PHP 8.3 e 8.4, Larastan nível 6, Pint e auditoria de dependências.
-  - Playwright na stack Docker — login, orçamento → aprovação por link → OS → estoque → pagamento → entrega, token de API e todas as telas no celular.
+  - Playwright na stack Docker — login, orçamento → aprovação por link → OS → estoque → pagamento → entrega, token de API e todas as telas no celular; `./dev.sh validate video` grava cada fluxo para assistir depois.
   - Job "Ecosystem e2e" sobe agenda-api, notifica-api e doc-forge a partir do código-fonte e confere reserva, cancelamento por webhook, PDF e lembrete de verdade.
 run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/mechanical_project.git torque && cd torque && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/mechanical_project.git torque; cd torque; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8030
-  login: Matheus / 123 (Mailpit em http://localhost:8055)
+  login: Matheus / 123
+  note: "Mailpit em http://localhost:8055"
 ---
 
 Um monólito Laravel com três papéis na mesma imagem Docker: aplicação web (Blade + Livewire) com a API REST v1,

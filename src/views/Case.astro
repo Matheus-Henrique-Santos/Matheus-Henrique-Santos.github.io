@@ -12,6 +12,10 @@ const { lang, entry } = Astro.props;
 const t = ui[lang].case;
 const project = await getEntry(entry.data.project);
 if (!project) throw new Error(`estudo de caso ${entry.id} aponta para um projeto inexistente`);
+// O nome do arquivo é a URL do estudo e a chave do par: tem de ser o id do projeto.
+if (entry.id !== entry.data.project.id) {
+  throw new Error(`estudo de caso ${entry.id}.md (${lang}) descreve o projeto ${entry.data.project.id}: renomeie o arquivo para ${entry.data.project.id}.md`);
+}
 // Todo estudo existe nos dois idiomas: o seletor de idioma e o hreflang apontam para o par.
 const pair = await getEntry(lang === 'pt' ? 'casesEn' : 'cases', entry.id);
 if (!pair) throw new Error(`estudo de caso ${entry.id} (${lang}) sem a versão no outro idioma`);
@@ -86,7 +90,7 @@ const code = 'mt-2 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] 
     <h3 class="mt-4 font-medium">{t.windows}</h3>
     <pre class={code} tabindex="0" aria-label={t.windows}><code>{c.run.windows}</code></pre>
     <p class="mt-4 text-zinc-700 dark:text-zinc-300">
-      {t.opensAt} <code class="font-mono text-sm">{c.run.url}</code> · {t.access} <code class="font-mono text-sm">{c.run.login}</code>
+      {t.opensAt} <code class="font-mono text-sm">{c.run.url}</code> · {t.access} <code class="font-mono text-sm">{c.run.login}</code>{c.run.note && <span> ({c.run.note})</span>}
     </p>
   </section>
 </Base>

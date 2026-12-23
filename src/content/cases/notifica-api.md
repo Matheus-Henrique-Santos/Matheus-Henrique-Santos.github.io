@@ -9,6 +9,7 @@ solution:
   - Preferências por destinatário, opt-out por link com List-Unsubscribe One-Click e horário de silêncio no fuso dele.
   - WhatsApp Cloud API com template aprovado e token cifrado; e-mail texto + HTML por SMTP.
   - Webhooks de status assinados com HMAC, SDK TypeScript e pacote Laravel.
+  - Fila justa por cliente e varredura de mensagens presas sem envio duplicado; rastreio W3C do pedido ao envio e métricas Prometheus só na rede interna.
 diagram:
   src: /diagramas/notifica-api.svg
   alt: O sistema cliente envia a mensagem com dedupe_key à API em Go; o pedido e o job da fila River são gravados na mesma transação no PostgreSQL, e os workers aplicam preferências e silêncio antes de entregar por e-mail ou WhatsApp e avisar o cliente por webhook HMAC.
@@ -26,7 +27,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/notifica-api.git && cd notifica-api && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/notifica-api.git; cd notifica-api; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8090/docs
-  login: nt_dev_matheus_123 (chave dev; e-mails no Mailpit em http://localhost:8095)
+  login: nt_dev_matheus_123
+  note: "chave dev; e-mails no Mailpit em http://localhost:8095"
 ---
 
 Um binário Go com a API e os workers. O pedido de mensagem é validado e renderizado na hora (erro de template

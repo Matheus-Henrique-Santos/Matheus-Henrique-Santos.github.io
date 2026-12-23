@@ -7,8 +7,8 @@ solution:
   - Interactive drag-and-drop schedule, concurrent capacity per practitioner and search for the next open slots, respecting working hours, absences and holidays.
   - Session packages with preview, confirmation and "this and following" changes.
   - SOAP clinical notes with a SHA-256 signature that locks the record; corrections only via addendum, plus an access trail for LGPD (Brazil's data protection law).
-  - AI assistant that proposes corrections as a diff with personal data masked, searches PubMed for evidence validating each PMID and answers questions about patient history citing the source excerpt.
-  - Daily dashboard, email reminders 24 h in advance and reports in Excel and PDF.
+  - AI assistant, enabled only with the clinic owner's consent and never for a patient who opted out, that proposes corrections as a diff with personal data masked, searches PubMed for evidence validating each PMID and answers questions about patient history citing the source excerpt.
+  - Daily dashboard, email reminders 24 h in advance, session receipts in PDF (local or through doc-forge) and reports in Excel and PDF.
 diagram:
   src: /diagramas/en/controlador-agendas.svg
   alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email directly or through notifica-api, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas && cd controlador-agendas && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/clinica.git controlador-agendas; cd controlador-agendas; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8041
-  login: Matheus / 123 (requires Node 22+ and Docker; API at http://localhost:8040/docs)
+  login: Matheus / 123
+  note: "requires Node 22+ and Docker; API at http://localhost:8040/docs"
 ---
 
 A classic SPA/API split: React 19 with Vite in the browser, NestJS 11 on the server, TypeORM with migrations

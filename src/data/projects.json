@@ -6,7 +6,7 @@
     "repo": "mechanical_project",
     "kind": "produto",
     "summary": "Sistema para oficinas mecânicas: orçamento aprovado pelo cliente por link, ordem de serviço, baixa de estoque, pagamento e entrega, com agenda de boxes e API com tokens.",
-    "stack": ["PHP 8.4", "Laravel 13", "Livewire", "PostgreSQL", "Playwright"],
+    "stack": ["PHP 8.3+", "Laravel 13", "Livewire", "PostgreSQL", "Playwright"],
     "status": "funcional",
     "highlights": [
       "Integra agenda-api, notifica-api e doc-forge por adaptadores, com driver local padrão",

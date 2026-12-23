@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/ecommerceLaravel.git && cd ecommerceLaravel && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/ecommerceLaravel.git; cd ecommerceLaravel; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8050
-  login: Matheus / 123 at /admin (Mailpit at http://localhost:8075)
+  login: Matheus / 123
+  note: "sign in at /admin; Mailpit at http://localhost:8075"
 ---
 
 Laravel with Livewire in the store and the back office, and explicit use cases (cart, place order, cancel

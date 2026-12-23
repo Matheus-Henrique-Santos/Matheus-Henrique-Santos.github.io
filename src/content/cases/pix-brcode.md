@@ -26,7 +26,8 @@ run:
   wsl: git clone https://github.com/Matheus-Henrique-Santos/pix-brcode.git && cd pix-brcode && ./dev.sh
   windows: git clone https://github.com/Matheus-Henrique-Santos/pix-brcode.git; cd pix-brcode; powershell -ExecutionPolicy Bypass -File .\dev.ps1
   url: http://localhost:8070/docs
-  login: sem chave (API sem estado; nada é gravado)
+  login: sem chave
+  note: API sem estado; nada é gravado
 ---
 
 O núcleo é uma biblioteca Clojure de funções puras: montar e desmontar a estrutura TLV do padrão EMV, calcular
