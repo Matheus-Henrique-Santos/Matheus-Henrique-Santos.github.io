@@ -9,6 +9,7 @@ solution:
   - Payment behind a gateway contract, with an HMAC webhook processed on a queue; orders unpaid after 30 minutes are cancelled and the stock is returned.
   - Queued order lifecycle emails and a back office with product management and image upload.
   - v1 REST API for catalog and orders with tokens.
+  - "Full or per-item returns: stock comes back only for what was chosen (with a damaged option), the refund is proportional with the coupon discount split to the cent, and it only counts as refunded once confirmed."
 diagram:
   src: /diagramas/en/ecommerce.svg
   alt: Store, admin and API call the cart and order use cases, which write to PostgreSQL and publish events to the queue after commit; the payment gateway arrives via HMAC webhook to the queue; the queue sends emails and the scheduler expires unpaid orders.

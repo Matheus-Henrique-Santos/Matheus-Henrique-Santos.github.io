@@ -9,7 +9,7 @@ solution:
   - Arquivos em armazenamento S3 com URL assinada que expira, ou baixados pela própria API quando o cliente não alcança o S3.
   - Chave de API por sistema com escopos, cota por cliente e tipo de arquivo conferido pelo conteúdo.
   - SDK TypeScript e pacote Laravel; o Torque e a clínica já geram PDFs por ele.
-  - Imagens e templates convertidos em worker threads com tempo-limite, sem travar o /health, e limpeza de payloads antigos e de arquivos órfãos.
+  - "Fila justa entre clientes (escolher o próximo trabalho com 1 milhão na fila caiu de ~97 ms para ~1,4 ms), conversões em worker threads com tempo-limite que não travam o /health e limpeza de payloads antigos e arquivos órfãos."
 diagram:
   src: /diagramas/doc-forge.svg
   alt: O sistema cliente envia HTML, template ou PDFs à API Fastify; o render síncrono ou o worker da fila no PostgreSQL usa o Chromium isolado, grava o resultado no RustFS ou S3 e avisa o cliente por webhook assinado com HMAC.

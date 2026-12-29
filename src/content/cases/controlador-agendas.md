@@ -9,6 +9,7 @@ solution:
   - Prontuário SOAP com assinatura SHA-256 que trava o registro; correção só por adendo e trilha de acesso para a LGPD.
   - Assistente de IA, ligado só com o aceite do dono da clínica e nunca para o paciente que recusou, que propõe correções em diff com dados pessoais mascarados, busca evidências no PubMed validando cada PMID e responde sobre o histórico citando o trecho de origem.
   - Painel do dia, lembretes por e-mail 24 h antes, recibo da sessão em PDF (local ou pelo doc-forge) e relatórios em Excel e PDF.
+  - "Gasto de IA sob controle: teto diário por clínica conferido antes de cada chamada, todo uso registrado (inclusive o que falhou e foi cobrado) e encerramento da clínica pela tela, com 30 dias para reabrir."
 diagram:
   src: /diagramas/controlador-agendas.svg
   alt: A web React chama a API NestJS por REST com JWT; a API grava no PostgreSQL com pgvector, enfileira lembretes no Redis para jobs que enviam e-mail direto ou pelo notifica-api, envia texto mascarado ao provedor de IA, consulta o PubMed e, opcionalmente, delega reservas à agenda-api, que devolve webhooks assinados.

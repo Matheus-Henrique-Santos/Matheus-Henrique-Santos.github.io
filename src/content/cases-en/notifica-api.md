@@ -9,7 +9,7 @@ solution:
   - "Per-recipient preferences, link-based opt-out with List-Unsubscribe One-Click and quiet hours in the recipient's time zone."
   - "WhatsApp Cloud API with an approved template and an encrypted token; plain-text + HTML email over SMTP."
   - "HMAC-signed status webhooks, a TypeScript SDK and a Laravel package."
-  - Fair queueing per client and a sweep for stuck messages that never sends twice; W3C tracing from request to send and Prometheus metrics on the internal network only.
+  - "Fair queueing per client with aging priority (promotion in ~1 ms with 1 million messages), a sweep for stuck messages that never sends twice, W3C tracing from request to send and Prometheus metrics on the internal network only."
 diagram:
   src: /diagramas/en/notifica-api.svg
   alt: "The client system sends the message with a dedupe_key to the Go API; the request and the River queue job are written in the same PostgreSQL transaction, and workers apply preferences and quiet hours before delivering by email or WhatsApp and notifying the client via an HMAC webhook."

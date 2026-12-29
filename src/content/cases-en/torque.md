@@ -9,7 +9,7 @@ solution:
   - Scheduling of service bays and lifts with no double booking.
   - Payments by payment method, refunds, PDF receipts and a daily cash register; the car is only handed over once fully paid.
   - Warranty and service reminders by date or mileage, a dashboard, an audit log and an API with narrowly scoped permission tokens.
-  - Moving a vehicle to another customer, quotes with an expiry date and W3C tracing that follows a reminder from Torque to the notifica-api send with the same trace_id.
+  - "W3C tracing that follows a reminder to the notifica-api send with the same trace_id, an optional dashboard (Prometheus + Grafana) with requests, latency, errors and queues of the three services, moving a vehicle to another customer and quotes with an expiry date."
 diagram:
   src: /diagramas/en/torque.svg
   alt: The Laravel web app and API write to PostgreSQL; the queue and scheduler send emails; through configurable drivers, scheduling goes to agenda-api (which sends back signed webhooks), PDFs to doc-forge and reminders to notifica-api.

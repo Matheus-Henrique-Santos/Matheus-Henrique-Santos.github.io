@@ -9,6 +9,7 @@ solution:
   - SOAP clinical notes with a SHA-256 signature that locks the record; corrections only via addendum, plus an access trail for LGPD (Brazil's data protection law).
   - AI assistant, enabled only with the clinic owner's consent and never for a patient who opted out, that proposes corrections as a diff with personal data masked, searches PubMed for evidence validating each PMID and answers questions about patient history citing the source excerpt.
   - Daily dashboard, email reminders 24 h in advance, session receipts in PDF (local or through doc-forge) and reports in Excel and PDF.
+  - "AI spend under control: a daily cap per clinic checked before every call, every use recorded (including the ones that failed but were billed), and closing the clinic from the screen, with 30 days to reopen it."
 diagram:
   src: /diagramas/en/controlador-agendas.svg
   alt: The React web app calls the NestJS API over REST with JWT; the API writes to PostgreSQL with pgvector, queues reminders in Redis for jobs that send email directly or through notifica-api, sends masked text to the AI provider, queries PubMed and, optionally, delegates bookings to agenda-api, which sends back signed webhooks.
