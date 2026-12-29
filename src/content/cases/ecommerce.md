@@ -9,6 +9,7 @@ solution:
   - Pagamento atrás de um contrato de gateway, com webhook HMAC processado em fila; pedidos não pagos em 30 minutos são cancelados e o estoque volta.
   - E-mails do ciclo do pedido em fila e back office com cadastro de produtos e upload de imagem.
   - API REST v1 de catálogo e pedidos com tokens.
+  - "Devolução total ou por item: o estoque volta só do que foi escolhido (com opção de avaria), o reembolso é proporcional com o desconto do cupom rateado em centavos, e o valor só conta como devolvido depois de confirmado."
 diagram:
   src: /diagramas/ecommerce.svg
   alt: Loja, admin e API chamam os casos de uso de carrinho e pedido, que gravam no PostgreSQL e publicam eventos depois do commit para a fila; o gateway de pagamento chega por webhook HMAC à fila; a fila envia e-mails e o agendador expira pedidos não pagos.

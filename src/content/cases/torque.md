@@ -9,7 +9,7 @@ solution:
   - Agenda de boxes e elevadores sem dupla reserva.
   - Recebimentos por forma de pagamento, estorno, recibo em PDF e caixa do dia; o carro só é entregue quitado.
   - Garantia e lembrete de revisão por data ou km, painel, auditoria e API com tokens de permissão restrita.
-  - Transferência de veículo entre clientes, orçamento com validade e rastreio W3C que segue o lembrete do Torque até o envio pelo notifica-api com o mesmo trace_id.
+  - "Rastreio W3C que segue o lembrete até o envio pelo notifica-api com o mesmo trace_id, painel opcional (Prometheus + Grafana) com requisições, latência, erros e filas dos três serviços, transferência de veículo e orçamento com validade."
 diagram:
   src: /diagramas/torque.svg
   alt: App web e API Laravel gravam no PostgreSQL; fila e agendador enviam e-mails; por drivers configuráveis, a agenda vai para a agenda-api (que devolve webhooks assinados), os PDFs para o doc-forge e os lembretes para o notifica-api.

@@ -9,7 +9,7 @@ solution:
   - Preferências por destinatário, opt-out por link com List-Unsubscribe One-Click e horário de silêncio no fuso dele.
   - WhatsApp Cloud API com template aprovado e token cifrado; e-mail texto + HTML por SMTP.
   - Webhooks de status assinados com HMAC, SDK TypeScript e pacote Laravel.
-  - Fila justa por cliente e varredura de mensagens presas sem envio duplicado; rastreio W3C do pedido ao envio e métricas Prometheus só na rede interna.
+  - "Fila justa por cliente com prioridade que envelhece (promoção em ~1 ms com 1 milhão de mensagens), varredura de mensagens presas sem envio duplicado, rastreio W3C do pedido ao envio e métricas Prometheus só na rede interna."
 diagram:
   src: /diagramas/notifica-api.svg
   alt: O sistema cliente envia a mensagem com dedupe_key à API em Go; o pedido e o job da fila River são gravados na mesma transação no PostgreSQL, e os workers aplicam preferências e silêncio antes de entregar por e-mail ou WhatsApp e avisar o cliente por webhook HMAC.

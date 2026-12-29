@@ -9,7 +9,7 @@ solution:
   - "Files kept in S3 storage with expiring signed URLs, or downloaded through the API itself when the client can't reach S3."
   - "Per-system API keys with scopes, per-tenant quotas and file types verified by content."
   - "TypeScript SDK and Laravel package; Torque and the clinic already generate PDFs through it."
-  - Images and templates converted in worker threads with a time limit, so /health never stalls, plus cleanup of old payloads and orphaned files.
+  - "Fair queueing across clients (picking the next job with 1 million queued went from ~97 ms to ~1.4 ms), conversions in worker threads with a time limit that never stall /health, and cleanup of old payloads and orphaned files."
 diagram:
   src: /diagramas/en/doc-forge.svg
   alt: "The client system sends HTML, a template or PDFs to the Fastify API; the synchronous renderer or the PostgreSQL queue worker uses the isolated Chromium, stores the result in RustFS or S3 and notifies the client via an HMAC-signed webhook."
